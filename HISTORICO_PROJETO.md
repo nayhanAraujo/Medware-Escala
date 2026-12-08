@@ -1,0 +1,33 @@
+# Medware Escala — histórico e continuidade
+
+Atualizado em 08/12/2026.
+
+## Objetivo
+Sistema interno de gestão de escalas com consulta por técnicos e edição por administradores.
+
+## Arquitetura
+- Frontend HTML/CSS/JavaScript hospedado no Tiiny Host.
+- Supabase Auth, PostgreSQL, RLS e Edge Functions.
+- GitHub para versionamento. Repositório público: não incluir imagens da equipe, dados pessoais, credenciais ou configuração de produção.
+
+## Histórico
+- 1.0: três modelos de escala, autenticação, impressão e histórico.
+- 2.0: painel, tema claro/escuro, interface responsiva, área individual, calendário, notificações e versões. Banco ampliado com tabelas de colaboradores, calendário, versões, notificações e leituras. RPC escala_publicar_v2 para gravação transacional e validação.
+- 2.1: atualização confirmada pelo Tiiny Host em 08/12/2026, fora de modo de prévia. Central de usuários em modal, com criação, pesquisa, edição de e-mail, redefinição de senha, perfil, ativação/desativação, último acesso e auditoria. Edge Function escala-admin implantada com verificação de JWT e autorização administrativa.
+
+## Segurança
+Chaves privilegiadas exclusivamente no servidor. A função administrativa verifica identidade e papel no banco. Senhas novas de no mínimo 12 caracteres. Não registrar senhas em auditoria. Não alterar o próprio perfil ou desativar a própria conta. RLS nas tabelas novas.
+
+## Validação
+O salvamento transacional foi testado com rollback; registros originais permaneceram preservados na verificação anterior. A publicação 2.1 foi confirmada pela API de hospedagem; ainda não houve teste autenticado de ponta a ponta da interface. Não confundir implantação com homologação.
+
+## Pendências
+- Testar login, permissões, criação de conta de teste, redefinição, alteração de perfil, auditoria e negativa de acesso a técnicos.
+- Implementar alteração de nome e encerramento forçado de sessões; revisar proteção contra perda de administradores e consistência da auditoria.
+- Revisar cadastro de novos colaboradores versus inclusão efetiva nas escalas.
+- Separar frontend em arquivos e testar publicação ZIP, se desejado.
+- Manter cópia integral privada de cada versão publicada; este repositório público deve conter somente código sanitizado.
+- Revisar segurança e recuperação antes de novas publicações.
+
+## Rotina de manutenção
+Registrar versão, alterações, testes e pendências neste arquivo a cada atualização. Preservar backup e dados existentes; validar antes de publicar.
