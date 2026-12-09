@@ -9,12 +9,12 @@ webpush.setVapidDetails(Deno.env.get('VAPID_SUBJECT')!,Deno.env.get('VAPID_PUBLI
 const db=createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false}});
 const check=(r:any)=>{if(r.error)throw Error('Database operation failed');return r.data};
 const since=new Date(Date.now()-86400000).toISOString();
-const notices=check(await db.from('escala_notificacoes').select('id,destinatario_id,criado_em').gte('criado_em',since).order('criado_em').limit(100));
+const notices=check(await db.from('escala_notificacoes').select('id,destinatario_id,publicar_em,expira_em').gte('publicar_em',since).lte('publicar_em',new Date().toISOString()).order('publicar_em').limit(100));
 const members=check(await db.from('escala_members').select('user_id,role'));
 const people=check(await db.from('escala_colaboradores').select('user_id,ativo'));
 const subs=check(await db.from('escala_push_subscriptions').select('*').limit(500));
 let sent=0,failed=0;
-for(const n of notices)for(const s of subs){if(s.criado_em>n.criado_em||(n.destinatario_id&&n.destinatario_id!==s.user_id))continue;const member=members.find((m:any)=>m.user_id===s.user_id);if(!member||!['admin','tecnico'].includes(member.role)||(member.role!=='admin'&&people.some((p:any)=>p.user_id===s.user_id&&!p.ativo))||!allowed(s.endpoint))continue;
+for(const n of notices)for(const s of subs){if((n.expira_em&&Date.parse(n.expira_em)<=Date.now())||s.criado_em>n.publicar_em||(n.destinatario_id&&n.destinatario_id!==s.user_id))continue;const member=members.find((m:any)=>m.user_id===s.user_id);if(!member||!['admin','tecnico'].includes(member.role)||(member.role!=='admin'&&people.some((p:any)=>p.user_id===s.user_id&&!p.ativo))||!allowed(s.endpoint))continue;
 const claim=await db.from('escala_push_deliveries').insert({notificacao_id:n.id,subscription_id:s.id});if(claim.error?.code==='23505')continue;if(claim.error)throw Error('Claim failed');
 try{await webpush.sendNotification({endpoint:s.endpoint,keys:{p256dh:s.p256dh,auth:s.auth}},JSON.stringify({type:'notice'}),{TTL:300,timeout:10000});check(await db.from('escala_push_deliveries').update({status:'sent'}).eq('notificacao_id',n.id).eq('subscription_id',s.id));sent++}catch(e:any){failed++;if([404,410].includes(e?.statusCode))check(await db.from('escala_push_subscriptions').delete().eq('id',s.id));else check(await db.from('escala_push_deliveries').update({status:'failed'}).eq('notificacao_id',n.id).eq('subscription_id',s.id))}
 }

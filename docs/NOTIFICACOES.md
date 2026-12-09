@@ -12,3 +12,6 @@
 6. Aprovar visual, funcional e segurança e gerar ZIP do commit incluindo sw.js, manifest, ícone e js/notificacoes.js. Não publicar enquanto qualquer aprovação estiver pendente.
 ## Estado
 Código candidato e validações estáticas; não há migração aplicada, worker implantado, chaves ou cron configurados. Sem homologação em navegador ou entrega real. A versão 2.2 permanece em produção.
+
+## Ampliação da central
+Prioridades informativa, importante e urgente; janela de prioridade por montagem da caixa, com opção de consultar depois. Ciência explícita registrada separadamente no campo ciencia; leitura em lote não confirma ciência. Histórico administrativo inclui avisos futuros e expirados; técnicos só consultam avisos vigentes destinados a eles. Agendamento em horário local convertido para UTC, disponibilização na consulta periódica; worker respeita publicação e validade. Relatório usa equipe atualmente vinculada, não snapshot histórico. Testar fronteiras de horário, RLS, expiração, múltiplos avisos, ciência e cache; nenhuma migração executada.

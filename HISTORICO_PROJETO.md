@@ -49,3 +49,6 @@ Desenvolvimento isolado em feature/notificacoes-2.3; sem alteração em produç�
 
 ## Aprovação de escopo 2.3 — 08/12/2026
 Nayhan aprovou a versão 2.3 e suas melhorias de notificações. Aprovação de escopo registrada; não equivale a homologação visual, funcional ou de segurança. Migração e serviço push ainda não ativados. Publicação em produção condicionada à evidência das três homologações conforme HOMOLOGACAO.md.
+
+## 2.3 RC — central de avisos e navegação mobile
+Escopo ampliado por solicitação do responsável: ícones SVG locais, sino no cabeçalho, prioridades, janela de aviso, ciência explícita, leitura em lote (exceto ciência), histórico e relatório nominal da equipe atual, agendamento e expiração. Migração candidata e worker ajustados. Não houve implantação em produção; homologações permanecem pendentes.

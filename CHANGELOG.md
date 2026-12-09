@@ -24,3 +24,6 @@
 - Caixa de entrada com destinatário individual ou equipe, filtro de não lidos e atualização Realtime com fallback periódico.
 - Service worker, manifest, consentimento de push e worker de entrega genérica preparados.
 - Candidato não publicado: migração, VAPID, agendamento e homologações pendentes.
+
+### 2.3 RC — refinamento visual e gestão de avisos
+Ícones de navegação, sino com contador, cards por prioridade, modal de ciência, leitura em lote de avisos comuns, histórico e relatório, agendamento e validade. Sem publicação.
