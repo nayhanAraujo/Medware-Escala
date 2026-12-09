@@ -3,3 +3,35 @@
 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.tabs button[aria-selected="true"]{background:#123553;color:white;border-color:#123553}.tabs button{flex:1;font-weight:650}[hidden]{display:none!important}@media print{.tabs{display:none}}.team-photo{margin:0 0 24px;padding:0;overflow:hidden}.team-photo img{display:block;width:100%;height:auto}.team-photo figcaption{padding:12px 16px;font-size:13px;color:#526477;background:white}@media print{.team-photo{display:none}}
 .extended{display:inline-block;padding:6px 12px;border-radius:8px;font-weight:650;background:#fef3c7;color:#92400e}input,select{padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;max-width:100%}form{display:grid;gap:12px;max-width:420px}#msg{white-space:pre-wrap} @media print{#toolbar,#msg{display:none}}body{background:var(--bg);color:var(--fg)}:root{--bg:#eef3f7;--fg:#172b43;--panel:#fff;--line:#dce5ed}body.dark{--bg:#101c29;--fg:#e6eef7;--panel:#192b3d;--line:#405369}section,.card,button,input,select,tbody th,th,tfoot td{background:var(--panel);color:var(--fg);border-color:var(--line)}header{background:linear-gradient(120deg,#123553,#147b78)}#dashboard{margin:16px 0}#dashboard .cards{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}.team-photo img{max-height:260px;object-fit:contain;background:var(--panel)}#toolbar{margin-bottom:12px}button:focus-visible,input:focus-visible{outline:3px solid #16a394}#personal{margin-bottom:16px}#personal ul{padding-left:20px}@media(max-width:600px){main{padding:12px}header{padding:20px 14px}.tabs button{flex-basis:100%}select{padding:8px}#toolbar button{min-height:44px}} 
 #modules section,#adminArea section{margin-top:16px}article{padding:12px 0;border-bottom:1px solid var(--line)}label{display:inline-block;margin:4px}button{margin:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:inherit}
+
+/* 2.2 Mobile First: base for narrow screens, enhance at min-width breakpoints. */
+html{scroll-behavior:smooth;scroll-padding-top:16px;scroll-padding-bottom:90px}
+body{overflow-wrap:anywhere;font-size:16px;line-height:1.5}
+header{padding:20px 16px}header h1{font-size:clamp(24px,5vw,36px)}header .subtitle{margin:0 0 8px}
+main{padding:16px 12px;max-width:1100px}
+#app{padding-bottom:84px}section,.card{min-width:0;padding:16px;border-radius:16px}
+button,input,select,summary,a#adminLink{min-height:44px;font-size:16px}
+button,a#adminLink{padding:10px 14px;margin:0;white-space:normal}
+button:disabled{opacity:.55;cursor:not-allowed}
+input,select{width:100%;min-width:0;margin:0}input[type=month],input[type=date]{min-width:0}
+label{display:grid;gap:6px;margin:10px 0}
+form{gap:8px;width:100%;max-width:none}form label{margin:0}
+#toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0}#toolbar #role{grid-column:1/-1;font-weight:700}
+a#adminLink{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;text-decoration:none}
+.mobile-nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -3px 16px #0001}
+.mobile-nav a{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:48px;text-decoration:none;font-size:12px;font-weight:650;text-align:center}
+.count{display:inline-block;background:#145d55;color:white;border-radius:100px;padding:1px 7px;font-size:12px}
+.cards,#dashboard .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card strong{font-size:26px}.card span{font-size:13px}
+.tabs{display:grid;grid-template-columns:1fr;gap:8px}.tabs button{min-width:0}
+.view-controls{display:flex;gap:8px;margin:10px 0}.view-controls button{flex:1}.view-controls button[aria-pressed=true]{background:#147b78;color:white;border-color:#147b78}
+.schedule-grid{display:grid;grid-template-columns:1fr;gap:12px}.schedule-card{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}.schedule-card h3{margin:0 0 8px;font-size:17px}
+.schedule-day{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.schedule-day select{width:auto;min-width:100px}.schedule-day span{font-size:14px}
+.scroll{max-width:100%;overflow:auto;-webkit-overflow-scrolling:touch}.scroll table select{width:auto}
+#modules section{margin-top:14px}#modules button{margin:6px 0}.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:12px 0}.month-grid .weekday{font-size:11px;text-align:center;font-weight:700}.month-grid .blank{min-height:44px}.month-grid .day{min-width:0;padding:4px 0;min-height:48px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;font-size:14px}.month-grid .day.has-event{border:2px solid #14877b}.month-grid .day[aria-pressed=true]{background:#147b78;color:white}.month-grid .day small{font-size:10px}
+.user-grid{display:grid;grid-template-columns:1fr;gap:10px}.user-card{margin:0!important;padding:14px}.user-card h2{font-size:18px;margin:0}.user-card p{margin:6px 0;font-size:14px}.user-card details{margin-top:8px}.user-card summary{cursor:pointer;display:flex;align-items:center;font-weight:650}.user-card details button{display:block;width:100%;margin:8px 0}
+.admin-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.admin-actions button{width:100%}
+dialog{width:min(100% - 24px,480px);max-height:calc(100dvh - 32px);overflow:auto;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--fg)}dialog::backdrop{background:#0a1829aa}dialog .modal-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}dialog p[role=status]{color:var(--fg)}
+#status:not(:empty),#msg:not(:empty){padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+@media(min-width:600px){main{padding:24px}#toolbar{display:flex;flex-wrap:wrap}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.schedule-grid,.user-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard .cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:800px){.mobile-nav{position:static;display:flex;gap:24px;padding:4px 12px;box-shadow:none;border:1px solid var(--line);border-radius:12px}.mobile-nav a{font-size:14px;flex-direction:row;gap:4px}#app{padding-bottom:0}.user-grid{grid-template-columns:repeat(3,minmax(0,1fr))}form{max-width:420px}.schedule-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{.mobile-nav,.view-controls,#toolbar,#modules,#scheduleCards{display:none!important}#table{display:block!important}#app{padding-bottom:0}}

@@ -10,3 +10,8 @@
 ## 2.1.2
 - Isola o JavaScript administrativo e exibe etapas de carregamento e erros, inclusive falhas de arquivos e respostas da função.
 - Homologação autenticada pendente.
+
+## 2.2
+- Navegação móvel, cards de escala e opção de tabela, calendário mensal interativo, indicador de avisos não lidos, cards de usuários com ações recolhíveis, formulários administrativos em modais e alvos de toque maiores.
+- Mobile First como regra permanente.
+- Homologação visual e autenticada pendente.

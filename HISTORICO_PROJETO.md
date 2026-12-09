@@ -37,3 +37,6 @@ Estrutura modular preparada e versionada. Página administrativa independente. C
 
 ## 2.1.2
 Correção de tela administrativa em branco: isolamento de escopo, mensagens de carregamento/erro, invalidação de cache. Causa exata não confirmada no navegador.
+
+## 2.2 — Mobile First
+Regra permanente solicitada pelo responsável: toda alteração deve priorizar celulares. Navegação, cartões, calendário, notificações e administração adaptados. Testes de sintaxe e referências locais previstos; homologação visual/autenticada deve ocorrer antes de considerar a versão validada. Nenhuma alteração de dados ou permissões nesta atualização de interface.
