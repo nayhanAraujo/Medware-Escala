@@ -34,3 +34,6 @@ Registrar versão, alterações, testes e pendências neste arquivo a cada atual
 
 ## 2.1.1
 Estrutura modular preparada e versionada. Página administrativa independente. Configuração pública genérica; implantação deve injetar configuração de produção. Homologação autenticada pendente.
+
+## 2.1.2
+Correção de tela administrativa em branco: isolamento de escopo, mensagens de carregamento/erro, invalidação de cache. Causa exata não confirmada no navegador.
