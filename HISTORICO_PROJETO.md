@@ -43,3 +43,6 @@ Regra permanente solicitada pelo responsável: toda alteração deve priorizar c
 
 ## Política de liberação — 08/12/2026
 Responsável aprovou três homologações obrigatórias (visual, funcional e segurança) antes de toda nova publicação. Mobile First, GitHub como fonte principal e registro de evidências por commit. Ver HOMOLOGACAO.md. A versão 2.2 permanece com homologação pendente; não houve nova publicação nesta alteração documental.
+
+## 2.3 RC — notificações
+Desenvolvimento isolado em feature/notificacoes-2.3; sem alteração em produção. WhatsApp não incluído. Push exige configuração segura, testes e agendamento. Ver docs/NOTIFICACOES.md.

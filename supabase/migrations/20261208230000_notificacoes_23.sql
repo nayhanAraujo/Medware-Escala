@@ -1,0 +1,22 @@
+-- Apply in staging first; not deployed by this commit.
+begin;
+alter table public.escala_notificacoes add column destinatario_id uuid references auth.users(id);
+create index escala_notificacoes_destinatario_idx on public.escala_notificacoes(destinatario_id);
+drop policy membro_leitura on public.escala_notificacoes;
+create policy membro_leitura on public.escala_notificacoes for select to authenticated using(public.escala_role()='admin' or (public.escala_role()='tecnico' and (destinatario_id is null or destinatario_id=auth.uid())));
+drop policy marcar_leitura on public.escala_notificacoes_leituras;
+create policy marcar_leitura on public.escala_notificacoes_leituras for insert to authenticated with check(user_id=auth.uid() and public.escala_role() in ('admin','tecnico') and exists(select 1 from public.escala_notificacoes n where n.id=notificacao_id and (n.destinatario_id is null or n.destinatario_id=auth.uid())));
+create table public.escala_push_subscriptions(id uuid primary key default gen_random_uuid(),user_id uuid not null references auth.users(id) on delete cascade,endpoint text not null unique check(length(endpoint)<=2048 and endpoint like 'https://%'),p256dh text not null check(length(p256dh) between 80 and 100),auth text not null check(length(auth) between 20 and 30),criado_em timestamptz not null default now());
+alter table public.escala_push_subscriptions enable row level security;
+revoke all on public.escala_push_subscriptions from anon,authenticated;
+grant select,insert,delete on public.escala_push_subscriptions to authenticated;
+create policy push_own_read on public.escala_push_subscriptions for select to authenticated using(user_id=auth.uid() and public.escala_role() in ('admin','tecnico'));
+create policy push_own_insert on public.escala_push_subscriptions for insert to authenticated with check(user_id=auth.uid() and public.escala_role() in ('admin','tecnico'));
+create policy push_own_delete on public.escala_push_subscriptions for delete to authenticated using(user_id=auth.uid());
+create table public.escala_push_deliveries(notificacao_id uuid references public.escala_notificacoes(id) on delete cascade,subscription_id uuid references public.escala_push_subscriptions(id) on delete cascade,status text not null default 'claimed' check(status in ('claimed','sent','failed')),criado_em timestamptz default now(),primary key(notificacao_id,subscription_id));
+alter table public.escala_push_deliveries enable row level security;
+revoke all on public.escala_push_deliveries from anon,authenticated;
+grant select,insert,update,delete on public.escala_push_deliveries to service_role;
+grant select,delete on public.escala_push_subscriptions to service_role;
+do $$ begin if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='escala_notificacoes') then alter publication supabase_realtime add table public.escala_notificacoes; end if; end $$;
+commit;
