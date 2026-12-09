@@ -40,3 +40,6 @@ Correção de tela administrativa em branco: isolamento de escopo, mensagens de 
 
 ## 2.2 — Mobile First
 Regra permanente solicitada pelo responsável: toda alteração deve priorizar celulares. Navegação, cartões, calendário, notificações e administração adaptados. Testes de sintaxe e referências locais previstos; homologação visual/autenticada deve ocorrer antes de considerar a versão validada. Nenhuma alteração de dados ou permissões nesta atualização de interface.
+
+## Política de liberação — 08/12/2026
+Responsável aprovou três homologações obrigatórias (visual, funcional e segurança) antes de toda nova publicação. Mobile First, GitHub como fonte principal e registro de evidências por commit. Ver HOMOLOGACAO.md. A versão 2.2 permanece com homologação pendente; não houve nova publicação nesta alteração documental.

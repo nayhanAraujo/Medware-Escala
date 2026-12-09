@@ -15,3 +15,7 @@
 - Navegação móvel, cards de escala e opção de tabela, calendário mensal interativo, indicador de avisos não lidos, cards de usuários com ações recolhíveis, formulários administrativos em modais e alvos de toque maiores.
 - Mobile First como regra permanente.
 - Homologação visual e autenticada pendente.
+
+## Política de qualidade — 08/12/2026
+- Homologação visual, funcional e de segurança obrigatórias antes de cada publicação.
+- Critérios, evidências e bloqueio operacional documentados em HOMOLOGACAO.md.
