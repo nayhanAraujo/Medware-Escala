@@ -7,3 +7,6 @@ Toda alteração começa em tela de 320–430 px, sem rolagem horizontal da pág
 
 ## Homologações obrigatórias
 Antes de publicar qualquer versão, aprovar homologação visual, funcional e de segurança para o mesmo commit, conforme [HOMOLOGACAO.md](HOMOLOGACAO.md). Pendência ou reprovação bloqueia a publicação. A versão 2.2 existente ainda exige homologação completa.
+
+## Versão 2.3
+Liberação autorizada pelo responsável; homologações técnicas parcialmente executadas, conforme relatório. Push e WhatsApp fora do escopo de produção.

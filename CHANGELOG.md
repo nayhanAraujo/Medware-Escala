@@ -19,3 +19,14 @@
 ## Política de qualidade — 08/12/2026
 - Homologação visual, funcional e de segurança obrigatórias antes de cada publicação.
 - Critérios, evidências e bloqueio operacional documentados em HOMOLOGACAO.md.
+
+## 2.3 RC — notificações
+- Caixa de entrada com destinatário individual ou equipe, filtro de não lidos e atualização Realtime com fallback periódico.
+- Service worker, manifest, consentimento de push e worker de entrega genérica preparados.
+- Candidato não publicado: migração, VAPID, agendamento e homologações pendentes.
+
+### 2.3 RC — refinamento visual e gestão de avisos
+Ícones de navegação, sino com contador, cards por prioridade, modal de ciência, leitura em lote de avisos comuns, histórico e relatório, agendamento e validade. Sem publicação.
+
+## 2.3 — liberação autorizada
+Central de notificações internas e navegação com ícones. Push e WhatsApp adiados. Autorização do responsável com pendências técnicas registradas em docs/homologacoes/2.3-2026-12-08.md.

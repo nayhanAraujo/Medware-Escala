@@ -43,3 +43,15 @@ Regra permanente solicitada pelo responsável: toda alteração deve priorizar c
 
 ## Política de liberação — 08/12/2026
 Responsável aprovou três homologações obrigatórias (visual, funcional e segurança) antes de toda nova publicação. Mobile First, GitHub como fonte principal e registro de evidências por commit. Ver HOMOLOGACAO.md. A versão 2.2 permanece com homologação pendente; não houve nova publicação nesta alteração documental.
+
+## 2.3 RC — notificações
+Desenvolvimento isolado em feature/notificacoes-2.3; sem alteração em produção. WhatsApp não incluído. Push exige configuração segura, testes e agendamento. Ver docs/NOTIFICACOES.md.
+
+## Aprovação de escopo 2.3 — 08/12/2026
+Nayhan aprovou a versão 2.3 e suas melhorias de notificações. Aprovação de escopo registrada; não equivale a homologação visual, funcional ou de segurança. Migração e serviço push ainda não ativados. Publicação em produção condicionada à evidência das três homologações conforme HOMOLOGACAO.md.
+
+## 2.3 RC — central de avisos e navegação mobile
+Escopo ampliado por solicitação do responsável: ícones SVG locais, sino no cabeçalho, prioridades, janela de aviso, ciência explícita, leitura em lote (exceto ciência), histórico e relatório nominal da equipe atual, agendamento e expiração. Migração candidata e worker ajustados. Não houve implantação em produção; homologações permanecem pendentes.
+
+## Autorização de produção 2.3 — 08/12/2026
+Responsável Nayhan aprovou explicitamente a homologação e solicitou publicação da 2.3 após receber relatório parcial. Liberação excepcional autorizada; não equivale à execução dos testes pendentes nem altera a política geral. Push e WhatsApp adiados. Reversão: artefato web 2.2 do commit cba5cd535871aa0bcaf86c9b582a74455321023f, mantendo banco aditivo. Publicação a confirmar pelo host.
