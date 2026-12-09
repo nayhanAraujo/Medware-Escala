@@ -1,7 +1,3 @@
-# Medware Escala
+# Medware Escala 2.1.1
 
-Snapshot público sanitizado, em desenvolvimento. Não é uma cópia integral do ambiente publicado.
-
-O arquivo `prototype/index.html` deriva do protótipo 2.0; requer configuração própria do Supabase e funções/tabelas compatíveis. A área individual e regras específicas da equipe foram omitidas desta versão pública. Não contém foto, credenciais ou dados de produção.
-
-A interface administrativa 2.1 e o pacote completo de implantação ainda estão pendentes.
+Fonte do frontend em arquivos separados. Configure js/config.js com URL e chave publicável do seu projeto. Nunca use service_role no frontend. O banco existente deve conter as tabelas escala_* e RPCs escala_role e escala_publicar_v2. A função administrativa exige JWT e papel admin. A foto e regras nominativas ficam fora deste repositório público. Regras específicas continuam no servidor de produção. Validação autenticada ainda pendente.

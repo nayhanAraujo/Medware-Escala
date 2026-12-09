@@ -31,3 +31,6 @@ O salvamento transacional foi testado com rollback; registros originais permanec
 
 ## Rotina de manutenção
 Registrar versão, alterações, testes e pendências neste arquivo a cada atualização. Preservar backup e dados existentes; validar antes de publicar.
+
+## 2.1.1
+Estrutura modular preparada e versionada. Página administrativa independente. Configuração pública genérica; implantação deve injetar configuração de produção. Homologação autenticada pendente.
