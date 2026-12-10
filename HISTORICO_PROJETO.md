@@ -58,3 +58,6 @@ Responsável Nayhan aprovou explicitamente a homologação e solicitou publicaç
 
 ## 2.3.1 RC — cards recolhidos
 Solicitação de 10/12/2026: recolher horários por técnico e expandir sob demanda. Mantida expansão independente, preservada durante renderização e edição. Sem mudança no banco. Candidato em feature/cards-recolhidos-2.3.1; publicação condicionada à homologação.
+
+## Liberação 2.3.1 — 10/12/2026
+Responsável solicitou expressamente publicação após divulgação das limitações dos testes. Escopo restrito a cards de escala. Testes isolados em Chromium e dados fictícios: cinco larguras, dois temas, expansão, edição, teclado e impressão; integração integral e segurança não homologadas. Sem alteração no Supabase. Reversão: ZIP 2.3 do commit 368950efc6446d3d5d67369882c817f78a91651a. Publicação sujeita à confirmação do host.
