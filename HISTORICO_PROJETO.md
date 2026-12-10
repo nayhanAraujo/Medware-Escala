@@ -64,3 +64,6 @@ Responsável solicitou expressamente publicação após divulgação das limita�
 
 ## 2.3.2 RC
 Relato de cadastro sem resposta. Banco com sete usuários e zero criações auditadas; chamadas administrativas recentes HTTP 200, sem confirmação de tentativa de criação. Ajuste defensivo do formulário; causa exata ainda não reproduzida. Sem mudanças de backend ou banco. Homologação e publicação pendentes.
+
+## Liberação 2.3.2
+Responsável solicitou publicação após ciência das pendências. Cinco testes simulados de formulário aprovados: validação, falha de servidor, duplo envio, sucesso e falha de atualização da lista. Causa original não reproduzida; cadastro real, visual em dispositivo e homologação integral pendentes. Sem mudanças no banco ou Edge Function. Reversão pelo ZIP 2.3.1 do commit 036d60998d7ce3d8fd6d1abc473f22e2367b7dbd. Liberação excepcional solicitada; não altera política geral.
