@@ -37,5 +37,5 @@ Cards dos técnicos recolhidos por padrão, expansão individual ao toque, estad
 ## 2.3.2
 Cadastro administrativo com envio explícito por formulário, validação por campo, feedback visível, bloqueio de duplo envio e distinção entre falha de cadastro e falha de atualização da lista.
 
-## 2.4 RC
-Recuperação de senha por e-mail, alteração autenticada com confirmação da senha atual, telas Mobile First e template de e-mail. SMTP e configuração Auth pendentes.
+## 2.4
+Recuperação de senha por e-mail, alteração autenticada com confirmação da senha atual, telas Mobile First e template de e-mail. SMTP e URL configurados pelo responsável, entrega real ainda não verificada.

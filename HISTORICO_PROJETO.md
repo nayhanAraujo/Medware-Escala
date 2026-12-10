@@ -70,3 +70,6 @@ Responsável solicitou publicação após ciência das pendências. Cinco testes
 
 ## 2.4 RC
 Recuperação e alteração de senha implementadas em branch isolada. Sem envio real, configuração de Auth ou publicação. Homologação obrigatória pendente. Ver docs/RECUPERACAO.md.
+
+## Liberação 2.4
+Responsável solicitou publicação após ciência da homologação parcial. SMTP Gmail e URL de retorno configurados por ele. Onze testes funcionais simulados aprovados, sintaxe e referências de 15 arquivos validadas. Entrega real, integração Auth, expiração, reutilização, revisão visual e segurança integral pendentes. Alertas preexistentes do Supabase permanecem. Liberação excepcional não altera política geral. Reversão pelo ZIP 2.3.2 do commit 6d735c44050ed7b0caa95649e7af5571f04eb7f0, preservando banco e Auth. Não houve alteração de dados, configuração ou credenciais nesta publicação.
