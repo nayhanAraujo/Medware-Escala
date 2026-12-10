@@ -55,3 +55,6 @@ Escopo ampliado por solicitação do responsável: ícones SVG locais, sino no c
 
 ## Autorização de produção 2.3 — 08/12/2026
 Responsável Nayhan aprovou explicitamente a homologação e solicitou publicação da 2.3 após receber relatório parcial. Liberação excepcional autorizada; não equivale à execução dos testes pendentes nem altera a política geral. Push e WhatsApp adiados. Reversão: artefato web 2.2 do commit cba5cd535871aa0bcaf86c9b582a74455321023f, mantendo banco aditivo. Publicação a confirmar pelo host.
+
+## 2.3.1 RC — cards recolhidos
+Solicitação de 10/12/2026: recolher horários por técnico e expandir sob demanda. Mantida expansão independente, preservada durante renderização e edição. Sem mudança no banco. Candidato em feature/cards-recolhidos-2.3.1; publicação condicionada à homologação.

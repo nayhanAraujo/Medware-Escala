@@ -30,3 +30,6 @@
 
 ## 2.3 — liberação autorizada
 Central de notificações internas e navegação com ícones. Push e WhatsApp adiados. Autorização do responsável com pendências técnicas registradas em docs/homologacoes/2.3-2026-12-08.md.
+
+## 2.3.1 RC
+Cards dos técnicos recolhidos por padrão, expansão individual ao toque, estado preservado durante edição, acessibilidade por teclado. Tabela e impressão mantidas. Homologação pendente.
