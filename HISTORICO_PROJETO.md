@@ -61,3 +61,6 @@ Solicitação de 10/12/2026: recolher horários por técnico e expandir sob dema
 
 ## Liberação 2.3.1 — 10/12/2026
 Responsável solicitou expressamente publicação após divulgação das limitações dos testes. Escopo restrito a cards de escala. Testes isolados em Chromium e dados fictícios: cinco larguras, dois temas, expansão, edição, teclado e impressão; integração integral e segurança não homologadas. Sem alteração no Supabase. Reversão: ZIP 2.3 do commit 368950efc6446d3d5d67369882c817f78a91651a. Publicação sujeita à confirmação do host.
+
+## 2.3.2 RC
+Relato de cadastro sem resposta. Banco com sete usuários e zero criações auditadas; chamadas administrativas recentes HTTP 200, sem confirmação de tentativa de criação. Ajuste defensivo do formulário; causa exata ainda não reproduzida. Sem mudanças de backend ou banco. Homologação e publicação pendentes.

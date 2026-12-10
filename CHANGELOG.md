@@ -33,3 +33,6 @@ Central de notificações internas e navegação com ícones. Push e WhatsApp ad
 
 ## 2.3.1
 Cards dos técnicos recolhidos por padrão, expansão individual ao toque, estado preservado durante edição, acessibilidade por teclado. Tabela e impressão mantidas. Testes isolados aprovados; liberação solicitada pelo responsável com pendências de integração e segurança registradas.
+
+## 2.3.2 RC
+Cadastro administrativo com envio explícito por formulário, validação por campo, feedback visível, bloqueio de duplo envio e distinção entre falha de cadastro e falha de atualização da lista.

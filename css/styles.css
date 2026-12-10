@@ -45,3 +45,6 @@ header>div{position:relative}.header-bell{position:absolute;right:0;top:0;min-wi
 
 /* 2.3.1 — cards recolhidos, acessíveis por teclado e toque */
 .schedule-card h3{margin:0}.schedule-card-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;min-height:44px;padding:8px 0;border:0;background:transparent;color:var(--text,inherit);font:inherit;font-weight:700;box-shadow:none}.schedule-card-toggle:focus-visible{outline:2px solid #14847b;outline-offset:3px}.schedule-card-chevron{width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:5px;flex-shrink:0}.schedule-card-toggle[aria-expanded=true] .schedule-card-chevron{transform:rotate(225deg)}.schedule-card-body{padding-top:8px}.schedule-card-body[hidden]{display:none!important}
+
+/* Feedback do cadastro 2.3.2 */
+.admin-modal form{max-width:none;display:grid;gap:12px}.admin-modal .admin-feedback:empty{display:none}.admin-modal .admin-feedback:not(:empty){position:sticky;top:0;z-index:1;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-weight:600;margin:0;overflow-wrap:anywhere}.admin-modal .modal-buttons{position:sticky;bottom:0;background:var(--panel);padding:8px 0;margin-top:0}.admin-modal .modal-buttons button{min-width:0}
