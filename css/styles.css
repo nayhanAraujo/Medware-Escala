@@ -48,3 +48,6 @@ header>div{position:relative}.header-bell{position:absolute;right:0;top:0;min-wi
 
 /* Feedback do cadastro 2.3.2 */
 .admin-modal form{max-width:none;display:grid;gap:12px}.admin-modal .admin-feedback:empty{display:none}.admin-modal .admin-feedback:not(:empty){position:sticky;top:0;z-index:1;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-weight:600;margin:0;overflow-wrap:anywhere}.admin-modal .modal-buttons{position:sticky;bottom:0;background:var(--panel);padding:8px 0;margin-top:0}.admin-modal .modal-buttons button{min-width:0}
+
+/* 2.4 auth */
+.auth-main{max-width:480px}.auth-main form{max-width:none}.auth-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 4px;text-decoration:underline;text-underline-offset:3px}.auth-main button{width:100%;background:#147b78;color:white}.auth-main p[role=status]{overflow-wrap:anywhere}.auth-main input{min-width:0}
