@@ -39,3 +39,12 @@ Cadastro administrativo com envio explícito por formulário, validação por ca
 
 ## 2.4
 Recuperação de senha por e-mail, alteração autenticada com confirmação da senha atual, telas Mobile First e template de e-mail. SMTP e URL configurados pelo responsável, entrega real ainda não verificada.
+
+## 2.4.1 RC — Escala de fim de ano e calendário (11/12/2026)
+- Candidato baseado no commit `9b60512abd6abe433226120a7e9888938b72ce4e`.
+- Quarta aba de escala, destinada às folgas de Natal e Ano-Novo; visualizações em tabela e cartões.
+- Calendário de dias úteis, consulta da equipe e horários do dia selecionado, destaque do período de fim de ano.
+- Seções recolhíveis, melhorias de contraste em tema escuro e ajustes responsivos.
+- Configuração do frontend com chave publicável do projeto existente. Regra de fluxo Git do Cursor adicionada.
+- Revisão inicial: sintaxe de `js/app.js` aprovada. Identificado bloqueio de segurança/privacidade: dados nominativos e justificativas individuais estão incorporados ao JavaScript público. Devem ser mantidos no servidor, conforme README e HOMOLOGACAO.md. Revisar também a seção Versões/rascunhos, ausente no novo fluxo, e a sobreposição de eventos do calendário no período de fim de ano.
+- Publicação bloqueada até correção e aprovação das homologações visual, funcional e de segurança. A identificação exibida no frontend ainda é 2.4; 2.4.1 RC é a classificação deste candidato no histórico, não uma versão publicada.
