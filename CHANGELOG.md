@@ -48,3 +48,9 @@ Recuperação de senha por e-mail, alteração autenticada com confirmação da 
 - Configuração do frontend com chave publicável do projeto existente. Regra de fluxo Git do Cursor adicionada.
 - Revisão inicial: sintaxe de `js/app.js` aprovada. Identificado bloqueio de segurança/privacidade: dados nominativos e justificativas individuais estão incorporados ao JavaScript público. Devem ser mantidos no servidor, conforme README e HOMOLOGACAO.md. Revisar também a seção Versões/rascunhos, ausente no novo fluxo, e a sobreposição de eventos do calendário no período de fim de ano.
 - Publicação bloqueada até correção e aprovação das homologações visual, funcional e de segurança. A identificação exibida no frontend ainda é 2.4; 2.4.1 RC é a classificação deste candidato no histórico, não uma versão publicada.
+
+### Correções do candidato 2.4.1 RC
+- Dados nominativos e justificativas retirados do JavaScript atual; folgas de fim de ano consultadas em `escala_calendario`, com RLS existente e título genérico. Nenhuma justificativa individual foi transferida. O histórico Git anterior ainda contém as informações e requer avaliação de privacidade/remediação.
+- Restauradas versões e rascunhos com RPC de publicação existente, restrita às escalas semanais e aos administradores.
+- Calendário prioriza eventos de ausência e feriados; identificação 2.4.1 RC na página principal.
+- Banco ainda não contém folgas para o período: cadastro autorizado e conferência de identidades são necessários antes de considerar a escala completa. Sintaxe do JavaScript verificada; homologações visual, funcional e de segurança completas pendentes. Sem deploy.
