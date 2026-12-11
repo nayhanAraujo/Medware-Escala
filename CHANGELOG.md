@@ -54,3 +54,8 @@ Recuperação de senha por e-mail, alteração autenticada com confirmação da 
 - Restauradas versões e rascunhos com RPC de publicação existente, restrita às escalas semanais e aos administradores.
 - Calendário prioriza eventos de ausência e feriados; identificação 2.4.1 RC na página principal.
 - Banco ainda não contém folgas para o período: cadastro autorizado e conferência de identidades são necessários antes de considerar a escala completa. Sintaxe do JavaScript verificada; homologações visual, funcional e de segurança completas pendentes. Sem deploy.
+
+### Publicação 2.4.1 RC — 11/12/2026
+- Deploy excepcional autorizado pelo responsável, com pendências de homologação integral expressamente registradas. Tiiny Host confirmou atualização de `escalamedware.tiiny.site` em produção, sem modo prévia.
+- Artefato: 15 arquivos do commit `3950ad19847c1bc06c3115b84daa032dc5bd93dc`, ZIP de 71.443 bytes, CRCs conferidos, sintaxe JavaScript e referências locais verificadas.
+- Evidências anteriores: 10/10 cenários visuais de componentes, 12/12 testes isolados de calendário, RLS ativo nas 12 tabelas e acesso anônimo direto bloqueado. Homologação integral, navegação autenticada pós-deploy, revisão de funções privilegiadas, proteção de senhas e tratamento do histórico Git permanecem pendentes. Não declarar aprovação integral.
