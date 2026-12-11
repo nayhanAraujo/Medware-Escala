@@ -1,0 +1,25 @@
+---
+description: Fluxo Git obrigatório — branch adriano, pull antes do push, informar alterações e repositório
+alwaysApply: true
+---
+
+# Fluxo Git — branch adriano
+
+## Branch de trabalho
+
+- Trabalhar **somente** na branch `adriano`.
+- Não subir commits diretamente na `main`.
+
+## Antes de qualquer push
+
+1. Fazer `git pull` (na branch `adriano`, com tracking quando existir; se a remota ainda não existir, avisar e criar no primeiro push com `-u`).
+2. Informar ao usuário, de forma explícita:
+   - **Repositório de destino** (remote + URL/nome), hoje: `origin` → `https://github.com/nayhanAraujo/Medware-Escala.git` (`nayhanAraujo/Medware-Escala`)
+   - **Branch** que será enviada (`adriano`)
+   - **Alterações** que vão subir (resumo do diff / commits locais em relação à remota)
+3. Só então executar o `git push`, e **somente** se o usuário pediu para subir.
+
+## Commits
+
+- Criar commit apenas quando o usuário pedir.
+- Seguir o protocolo de commit do usuário (status, diff, log, mensagem clara).
