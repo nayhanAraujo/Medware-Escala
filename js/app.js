@@ -4,15 +4,13 @@ const options=[['17:00','18:00'],['16:30','18:00'],['16:00','18:00','18:00*']];
 const hours={'17:00':8,'16:30':7.5,'16:00':7,'18:00':9,'18:00*':8};
 const titles=['Escala 1 · 42h','Escala 2 · 42h','Escala 3 · 2027 / 40h','Escala fim de ano'];
 const dayNames=['Segunda','Terça','Quarta','Quinta','Sexta'];
-const yearEnd={
-  titulo:'Escala de folgas — Natal e Ano-Novo',
-  natal:{label:'Semana do Natal',inicio:'2026-12-21',fim:'2026-12-25',folgam:['Arão','Rendrix','Adriano']},
-  anoNovo:{label:'Semana do Ano-Novo',inicio:'2026-12-28',fim:'2027-01-01',folgam:['Kalil','Nayhan']},
-  trabalham:[
-    {nome:'João Pedro',motivo:'por ter menos de um ano de empresa'},
-    {nome:'Douglas',motivo:'por estar com férias programadas para janeiro'}
-  ]
-};
+const yearEnd={titulo:'Escala de folgas — Natal e Ano-Novo',natal:{label:'Semana do Natal',inicio:'2026-12-21',fim:'2026-12-25'},anoNovo:{label:'Semana do Ano-Novo',inicio:'2026-12-28',fim:'2027-01-01'}};
+const yearEndTitle='Folga de fim de ano';
+let yearEndEvents=[],yearEndLoaded=false;
+const isYearEnd=e=>e.tipo==='folga'&&e.titulo===yearEndTitle;
+function participants(){const names=new Set(rows.filter(r=>[1,2,3].includes(r.escala)).map(r=>r.tecnico));return people.filter(p=>p.ativo&&names.has(p.nome))}
+function plannedOff(p,period){return yearEndEvents.some(e=>e.colaborador_id===p.id&&isYearEnd(e)&&e.inicio<=period.fim&&e.fim>=period.inicio)}
+async function loadYearEnd(){yearEndLoaded=false;yearEndEvents=[];const q=await db.from('escala_calendario').select('*').eq('tipo','folga').eq('titulo',yearEndTitle).lte('inicio',yearEnd.anoNovo.fim).gte('fim',yearEnd.natal.inicio);if(q.error)return false;yearEndEvents=q.data||[];yearEndLoaded=true;return true}
 function el(tag,text,parent){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
 function inRange(date,inicio,fim){return date>=inicio&&date<=fim}
 function weekdayIndex(date){const wd=new Date(date+'T12:00:00').getDay();return wd>=1&&wd<=5?wd-1:null}
@@ -23,110 +21,25 @@ function yearEndPeriod(date){
   if(inRange(date,yearEnd.anoNovo.inicio,yearEnd.anoNovo.fim))return 'anoNovo';
   return null;
 }
-function yearEndStatus(nome,date){
-  const period=yearEndPeriod(date);
-  if(!period)return null;
-  if(yearEnd.trabalham.some(t=>t.nome===nome))return {status:'trabalha',label:'Trabalha nas duas semanas'};
-  if(yearEnd[period].folgam.includes(nome))return {status:'folga',label:'Folga · '+yearEnd[period].label};
-  return {status:'trabalha',label:'Trabalha · '+yearEnd[period].label};
-}
-function absenceFor(nome,events){
-  return events.find(e=>{
-    if(e.tipo==='feriado')return true;
-    const person=people.find(p=>p.id===e.colaborador_id);
-    return person?.nome===nome;
-  });
-}
-
+function absenceFor(nome,events){const person=people.find(p=>p.nome===nome);return events.find(e=>e.tipo==='feriado'&&!e.colaborador_id)||events.find(e=>e.colaborador_id===person?.id&&['folga','ferias','ausencia','feriado'].includes(e.tipo));}
+function yearEndGroups(){const team=participants();return [{title:yearEnd.natal.label,items:team.filter(p=>plannedOff(p,yearEnd.natal)).map(p=>p.nome)},{title:yearEnd.anoNovo.label,items:team.filter(p=>plannedOff(p,yearEnd.anoNovo)).map(p=>p.nome)},{title:'Sem folga de fim de ano registrada',items:team.filter(p=>!plannedOff(p,yearEnd.natal)&&!plannedOff(p,yearEnd.anoNovo)).map(p=>p.nome)}]}
 function renderYearEnd(){
-  const tableRoot=$('table');tableRoot.replaceChildren();
-  const intro=el('div','',tableRoot);intro.className='year-end-summary';
-  el('h3',yearEnd.titulo,intro);
-  el('p','Folgas de fim de ano conforme combinação da equipe. João Pedro e Douglas permanecem nas duas semanas.',intro);
-  const table=el('table','',tableRoot);
-  const head=el('tr','',table);el('th','Grupo',head);el('th','Técnicos',head);
-
-  const cards=$('scheduleCards');cards.replaceChildren();
-  const groups=[
-    {title:yearEnd.natal.label+' ('+formatDateBR(yearEnd.natal.inicio)+' a '+formatDateBR(yearEnd.natal.fim)+')',items:yearEnd.natal.folgam.map(n=>({nome:n,extra:'Folga'}))},
-    {title:yearEnd.anoNovo.label+' ('+formatDateBR(yearEnd.anoNovo.inicio)+' a '+formatDateBR(yearEnd.anoNovo.fim)+')',items:yearEnd.anoNovo.folgam.map(n=>({nome:n,extra:'Folga'}))},
-    {title:'Trabalham nas duas semanas',items:yearEnd.trabalham.map(t=>({nome:t.nome,extra:t.motivo}))}
-  ];
-  groups.forEach((g,i)=>{
-    const c=el('article','',cards);c.className='schedule-card year-end-card';
-    const h=el('h3','',c);
-    const toggle=el('button','',h);toggle.type='button';toggle.className='schedule-card-toggle';
-    el('span',g.title,toggle);
-    const arrow=el('span','',toggle);arrow.className='schedule-card-chevron';arrow.setAttribute('aria-hidden','true');
-    const body=el('div','',c);body.className='schedule-card-body year-end-body';
-    body.id='year-end-group-'+i;
-    toggle.setAttribute('aria-controls',body.id);
-    const open=i===0;
-    toggle.setAttribute('aria-expanded',String(open));
-    body.hidden=!open;
-    toggle.onclick=()=>{
-      const next=toggle.getAttribute('aria-expanded')!=='true';
-      toggle.setAttribute('aria-expanded',String(next));
-      body.hidden=!next;
-    };
-    const list=el('ul','',body);list.className='year-end-list';
-    for(const item of g.items){
-      const li=el('li','',list);
-      el('strong',item.nome,li);
-      el('span',item.extra,li);
-    }
-    const tr=el('tr','',table);
-    el('th',g.title,tr);
-    el('td',g.items.map(i=>i.nome+(i.extra&&i.extra!=='Folga'?' — '+i.extra:'')).join('; '),tr);
-  });
+ const tableRoot=$('table'),cards=$('scheduleCards');tableRoot.replaceChildren();cards.replaceChildren();
+ if(!yearEndLoaded){for(const root of [tableRoot,cards])el('p','Não foi possível consultar as folgas. Atualize a página.',root);return}
+ if(!yearEndEvents.length){for(const root of [tableRoot,cards])el('p','Nenhuma folga de fim de ano cadastrada.',root);return}
+ el('p','Folgas cadastradas no calendário. Feriados e outros eventos podem alterar o expediente diário.',tableRoot);
+ const table=el('table','',tableRoot),head=el('tr','',table);el('th','Grupo',head);el('th','Técnicos',head);
+ for(const [i,g] of yearEndGroups().entries()){const tr=el('tr','',table);el('th',g.title,tr);el('td',g.items.join(', ')||'Nenhum',tr);const card=el('article','',cards);card.className='schedule-card';const h=el('h3',g.title,card);const list=el('ul','',card);for(const name of g.items)el('li',name,list);if(!g.items.length)el('p','Nenhum',card)}
 }
-
 function renderDayRoster(target,date,events){
-  const box=el('div','',target);box.className='day-roster';
-  const period=yearEndPeriod(date);
-  const useYearEnd=!!period;
-  el('h3','Expediente · '+formatDateBR(date)+' · '+(useYearEnd?titles[3]:titles[tab-1]),box);
-
-  if(useYearEnd){
-    const periodInfo=yearEnd[period];
-    el('p',periodInfo.label+' · '+formatDateBR(periodInfo.inicio)+' a '+formatDateBR(periodInfo.fim)+' · escala fim de ano.',box);
-    const list=el('ul','',box);
-    const names=[...new Set([...yearEnd.natal.folgam,...yearEnd.anoNovo.folgam,...yearEnd.trabalham.map(t=>t.nome)])].sort((a,b)=>a.localeCompare(b,'pt-BR'));
-    for(const nome of names){
-      const st=yearEndStatus(nome,date);
-      const li=el('li','',list);li.className='day-roster-item';
-      el('span',nome,li);
-      const badge=el('span',st.label,li);badge.className=st.status==='folga'?'roster-off':'roster-on';
-    }
-    return;
-  }
-
-  if(tab===4){
-    el('p','Fora da janela de Natal/Ano-Novo. Selecione um dia entre '+formatDateBR(yearEnd.natal.inicio)+' e '+formatDateBR(yearEnd.anoNovo.fim)+'.',box);
-    return;
-  }
-
-  const idx=weekdayIndex(date);
-  if(idx===null){el('p','Sem expediente semanal (fim de semana).',box);return}
-  const rr=rows.filter(r=>r.escala===tab);
-  if(!rr.length){el('p','Nenhum técnico nesta escala.',box);return}
-  el('p',dayNames[idx]+' · saída prevista conforme a escala selecionada.',box);
-  const list=el('ul','',box);
-  for(const r of rr){
-    const abs=absenceFor(r.tecnico,events);
-    const li=el('li','',list);li.className='day-roster-item';
-    el('span',r.tecnico,li);
-    if(abs){
-      const badge=el('span',(abs.tipo==='feriado'?'Feriado':abs.tipo)+' · '+abs.titulo,li);
-      badge.className='roster-off';
-    }else{
-      const v=r.dias[idx];
-      const badge=el('span','08:00 – '+v.replace('*','')+(v.endsWith('*')?' · almoço 2h':''),li);
-      badge.className=hourClass(v);
-    }
-  }
+ const box=el('div','',target);box.className='day-roster';const period=yearEndPeriod(date),idx=weekdayIndex(date);
+ el('h3','Expediente · '+formatDateBR(date),box);if(idx===null){el('p','Sem expediente semanal (fim de semana).',box);return}
+ if(tab===4&&!period){el('p','Fora do período de fim de ano. Selecione uma escala semanal.',box);return}
+ const selected=tab===4?1:tab,rr=rows.filter(r=>r.escala===selected);if(!rr.length){el('p','Nenhum técnico nesta escala.',box);return}
+ el('p',titles[selected-1]+(period?' · eventos do calendário têm prioridade sobre o horário semanal.':''),box);
+ const list=el('ul','',box);
+ for(const r of rr){const li=el('li','',list);li.className='day-roster-item';el('span',r.tecnico,li);const abs=absenceFor(r.tecnico,events);if(abs){const badge=el('span',abs.tipo==='feriado'?'Feriado':abs.tipo==='folga'?'Folga':abs.tipo==='ferias'?'Férias':'Ausência',li);badge.className='roster-off'}else{const v=r.dias[idx];const badge=el('span',typeof v==='string'?'08:00 – '+v.replace('*','')+(v.endsWith('*')?' · almoço 2h':''):'Horário não informado',li);badge.className=hourClass(v)}}
 }
-
 function render(){
   $('heading').textContent=titles[tab-1];
   $('tabs').replaceChildren();
@@ -135,29 +48,13 @@ function render(){
   $('scheduleCards').replaceChildren();
 
   if(tab===4){
-    renderYearEnd();
-    $('validation').textContent=yearEnd.titulo+'. Escala informativa de folgas; horários semanais permanecem nas Escalas 1 a 3.';
-    if(role==='admin'){$('save').hidden=true;$('history').hidden=false}
-    const dash=$('dashboardContent');dash.replaceChildren();
-    const cards=el('div','',dash);cards.className='cards';
-    for(const [label,value] of [['Folga Natal',yearEnd.natal.folgam.length],['Folga Ano-Novo',yearEnd.anoNovo.folgam.length],['Nas duas semanas',yearEnd.trabalham.length],['Período','21/12–01/01']]){
-      const c=el('div','',cards);c.className='card';el('strong',String(value),c);el('span',label,c);
-    }
-    const personal=$('personal');personal.replaceChildren();
-    const myName=people.find(p=>p.user_id===uid)?.nome;
-    const mine=myName&&([...yearEnd.natal.folgam,...yearEnd.anoNovo.folgam,...yearEnd.trabalham.map(t=>t.nome)].includes(myName));
-    personal.hidden=!mine;
-    if(mine){
-      el('h2','Minha escala · '+myName,personal);
-      const list=el('ul','',personal);
-      if(yearEnd.natal.folgam.includes(myName))el('li','Folga na semana do Natal ('+formatDateBR(yearEnd.natal.inicio)+' a '+formatDateBR(yearEnd.natal.fim)+')',list);
-      if(yearEnd.anoNovo.folgam.includes(myName))el('li','Folga na semana do Ano-Novo ('+formatDateBR(yearEnd.anoNovo.inicio)+' a '+formatDateBR(yearEnd.anoNovo.fim)+')',list);
-      const tw=yearEnd.trabalham.find(t=>t.nome===myName);
-      if(tw)el('li','Trabalha nas duas semanas — '+tw.motivo,list);
-    }
-    applyScheduleView();
-    redrawCalendar();
-    return;
+    renderYearEnd();$('validation').textContent='Folgas consultadas no calendário protegido; horários semanais permanecem nas Escalas 1 a 3.';
+    $('save').hidden=true;$('history').hidden=role!=='admin';
+    const dash=$('dashboardContent');dash.replaceChildren();const cards=el('div','',dash);cards.className='cards';
+    if(yearEndLoaded&&yearEndEvents.length){for(const g of yearEndGroups()){const c=el('div','',cards);c.className='card';el('strong',String(g.items.length),c);el('span',g.title,c)}}else el('p',yearEndLoaded?'Sem folgas cadastradas.':'Consulta indisponível.',dash);
+    const personal=$('personal');personal.replaceChildren();const mine=participants().find(p=>p.user_id===uid);personal.hidden=!mine||!yearEndLoaded||!yearEndEvents.length;
+    if(!personal.hidden){el('h2','Minha escala de fim de ano',personal);const list=el('ul','',personal);for(const p of [yearEnd.natal,yearEnd.anoNovo])el('li',p.label+': '+(plannedOff(mine,p)?'Folga registrada':'Sem folga registrada'),list)}
+    applyScheduleView();redrawCalendar();return;
   }
 
   if(role==='admin'){$('save').hidden=false;$('history').hidden=false}
@@ -211,6 +108,7 @@ async function load(){
   let result=await db.from('escala_rows').select('*').order('id');
   if(result.error){msg(result.error.message);return}
   rows=result.data;
+  await loadYearEnd();
   $('login').hidden=true;$('app').hidden=false;$('headerBell').hidden=false;
   $('role').textContent=role==='admin'?'Administrador':'Técnico';
   $('save').hidden=$('history').hidden=role!=='admin';
@@ -228,7 +126,7 @@ $('form').onsubmit=async e=>{
 };
 $('logout').onclick=async()=>{try{await MedwareNotices.stop({unsubscribe:true})}finally{await db.auth.signOut();location.reload()}};
 $('save').onclick=async()=>{
-  if(busy||tab===4)return;
+  if(role!=='admin'||busy||tab===4)return;
   busy=true;render();
   const x=await db.rpc('escala_publicar_v2',{p_escala:tab,p_dados:rows.filter(r=>r.escala===tab),p_titulo:'Atualização da escala '+tab});
   busy=false;
@@ -236,6 +134,7 @@ $('save').onclick=async()=>{
   await load();msg('Escala publicada.');
 };
 $('history').onclick=async()=>{
+  if(role!=='admin')return;
   let r=await db.from('escala_history').select('*').order('id',{ascending:false}).limit(30);
   $('audit').textContent=r.error?r.error.message:JSON.stringify(r.data,null,2);
 };
@@ -331,14 +230,14 @@ async function modules(){
         if(!dayEvents.length)el('p','Nenhum evento de agenda neste dia.',events);
         else for(const e of dayEvents){
           const a=el('article',e.titulo+' · '+e.tipo+' · '+e.inicio+' a '+e.fim+' · '+(people.find(p=>p.id===e.colaborador_id)?.nome||'Equipe'),events);
-          if(admin)btn(a,'Excluir',async()=>{if(confirm('Excluir evento?')){await run(db.from('escala_calendario').delete().eq('id',e.id));await draw()}});
+          if(admin)btn(a,'Excluir',async()=>{if(confirm('Excluir evento?')){await run(db.from('escala_calendario').delete().eq('id',e.id));await loadYearEnd();render();await draw()}});
         }
       }else{
         el('p','Selecione um dia para ver técnicos e horários da escala ativa.',dayPanel);
         if(!list.length)el('p','Nenhum evento.',events);
         for(const e of list){
           const a=el('article',e.titulo+' · '+e.tipo+' · '+e.inicio+' a '+e.fim+' · '+(people.find(p=>p.id===e.colaborador_id)?.nome||'Equipe'),events);
-          if(admin)btn(a,'Excluir',async()=>{if(confirm('Excluir evento?')){await run(db.from('escala_calendario').delete().eq('id',e.id));await draw()}});
+          if(admin)btn(a,'Excluir',async()=>{if(confirm('Excluir evento?')){await run(db.from('escala_calendario').delete().eq('id',e.id));await loadYearEnd();render();await draw()}});
         }
       }
     }catch(e){el('p',e.message,events)}
@@ -353,7 +252,7 @@ async function modules(){
     btn(cal,'Adicionar',async()=>{
       if(!t.value.trim()||!a.value||!b.value||b.value<a.value||(k.value!=='feriado'&&!p.value))throw Error('Dados incompletos');
       await run(db.from('escala_calendario').insert({titulo:t.value.trim(),tipo:k.value,inicio:a.value,fim:b.value,colaborador_id:k.value==='feriado'?null:p.value}));
-      month.value=a.value.slice(0,7);selectedDay=null;await draw();
+      month.value=a.value.slice(0,7);selectedDay=null;await loadYearEnd();render();await draw();
     });
   }
 
@@ -362,6 +261,9 @@ async function modules(){
 
   const notices=section('Central de notificações',{id:'notices',open:false});
   await MedwareNotices.mount(notices,{db,uid,role,people});
+  const versions=section('Versões e rascunhos',{id:'versions',open:false});
+  try{const list=await run(db.from('escala_versoes').select('*').order('criado_em',{ascending:false}));for(const v of list){const a=el('article','Escala '+v.escala+' · '+v.estado+' · '+v.titulo,versions);btn(a,'Visualizar',()=>{const old=a.querySelector('pre');if(old)old.remove();else el('pre',(Array.isArray(v.dados)?v.dados:[]).map(r=>r.tecnico+': '+(r.dias||[]).join(' / ')).join('\n'),a)});if(admin&&v.estado==='rascunho'&&[1,2,3].includes(v.escala))btn(a,'Publicar',async()=>{if(confirm('Publicar esta versão?')){await run(db.rpc('escala_publicar_v2',{p_escala:v.escala,p_dados:v.dados,p_titulo:'Publicação de '+v.titulo}));await load()}})}}catch(e){el('p',e.message,versions)}
+  if(admin)btn(versions,'Salvar rascunho da escala ativa',async()=>{if(![1,2,3].includes(tab))throw Error('Selecione uma escala semanal.');const t=prompt('Título');if(t?.trim()){await run(db.from('escala_versoes').insert({escala:tab,titulo:t.trim(),estado:'rascunho',dados:rows.filter(r=>r.escala===tab)}));await modules()}});
   openDrawer((location.hash||'#dashboard').slice(1)||'dashboard');
 }
 
