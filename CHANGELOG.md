@@ -96,3 +96,6 @@ Recuperação de senha por e-mail, alteração autenticada com confirmação da 
 
 ## 2.6.0 RC
 - Solicitações de folga/férias e troca de horário com aceite do colega e aprovação do administrador, com alerta de cobertura, comunicados automáticos e lançamento aprovado no calendário (migração `20261212162000_solicitacoes_26.sql`).
+
+## 2.6.1 RC
+- Correções da homologação: calendário aceita tipo `troca` (aprovação da troca falhava) e campo Fim oculto deixa de ser obrigatório no envio da troca; mensagens de erro com texto de reserva.
