@@ -65,3 +65,8 @@ Recuperação de senha por e-mail, alteração autenticada com confirmação da 
 - Auth: cadastro público fechado (`disable_signup=true`) e senha mínima elevada para 12 caracteres, confirmados por releitura da configuração. Proteção contra senhas vazadas não pôde ser ativada: o recurso exige plano Pro ou superior.
 - Banco: revogado `EXECUTE` de `anon` em `public.escala_role()` (mantido para `authenticated`, uso normal do app) e de `public`, `anon` e `authenticated` em `public.escala_log()` (função de gatilho do histórico). Advisors de segurança não apontam mais funções executáveis sem login; login de administrador testado em produção depois da revogação.
 - Migração registrada em `supabase/migrations/20261212141000_revoke_anon_function_execute.sql`, já aplicada em produção nesta data. Sem alteração de frontend, dados ou versão exibida; homologação integral continua pendente.
+
+## Exclusão da Edge Function escala-push — 12/12/2026
+- Inspeção da `escala-push` (publicada com `verify_jwt=false`): o código exige `Authorization: Bearer` igual ao segredo `PUSH_WORKER_SECRET`, que não estava configurado no projeto (nem as chaves VAPID), de modo que toda chamada recebia 401. Sem agendador no banco, sem inscrições push e sem entregas registradas: função inerte, fora do escopo de produção.
+- Por decisão do responsável, a função foi excluída do projeto Supabase nesta data e conferido que restou apenas a `escala-admin` (ativa, com verificação de JWT). O código permanece versionado em `supabase/functions/escala-push/`; eventual ativação do push exige republicação com segredos fortes, agendamento e revisão de segurança e homologação.
+- Sem alteração de frontend, dados ou versão exibida.
