@@ -94,3 +94,4 @@ Segunda etapa do roadmap. O Resumo passa a mostrar a semana atual do usuário co
 
 ## 2.5.1 RC — layout da Administração
 Refatoração visual da Administração pedida pelo responsável, antes da 2.6: indicadores, busca com filtros, cartões com iniciais e selos, ações uniformes e auditoria legível, mantendo os fluxos e a Edge Function existentes.
+- 12/12/2026: 2.6.0 RC — solicitações completas (folga/férias/troca com aceite do colega), tabela `escala_solicitacoes` com RLS e decisões por RPC aplicadas em produção.
