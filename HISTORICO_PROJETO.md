@@ -79,3 +79,6 @@ Verificação da produção 2.4.1 RC e do projeto Supabase com autorização do 
 
 ## Exclusão da escala-push — 12/12/2026
 Continuação das correções de segurança desta data. A Edge Function `escala-push`, publicada sem verificação de JWT, foi inspecionada: exigia segredo de worker não configurado e respondia 401 a qualquer chamada, sem agendador, inscrições ou entregas. Por decisão do responsável, foi excluída do Supabase, restando somente a `escala-admin` com verificação de JWT. Código preservado no repositório; push continua fora do escopo de produção e só deve ser ativado com segredos, agendamento, revisão de segurança e homologação. Pendência de decidir sobre a `escala-push` encerrada.
+
+## 2.4.2 RC — diálogos do app (não publicada)
+Na homologação de escrita de 12/12/2026, os diálogos nativos `prompt`/`confirm` bloquearam a automação (rascunho, exclusão de evento e envio de comunicado). Por decisão do responsável, foram substituídos por modais do app em `js/dialogos.js`, reutilizando o elemento `dialog` e o CSS existentes, com versão exibida 2.4.2 RC. Candidato aguardando homologação visual, funcional e de segurança; publicação no Tiiny Host somente após aprovação. Com os modais, retestar publicação/restauração de versões e comunicado com ciência.

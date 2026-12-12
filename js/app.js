@@ -200,7 +200,7 @@ async function modules(){
     };
     return body;
   }
-  function btn(p,t,fn){const b=el('button',t,p);b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){alert(e.message)}finally{b.disabled=false}};return b}
+  function btn(p,t,fn){const b=el('button',t,p);b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){await MedwareDialogos.avisar(e.message)}finally{b.disabled=false}};return b}
   function field(p,t,type='text'){const l=el('label',t+' ',p),i=el('input','',l);i.type=type;return i}
   function sel(p,t,opts){const l=el('label',t+' ',p),i=el('select','',l);for(const [v,n] of opts){const o=el('option',n,i);o.value=v}return i}
   async function run(q){const r=await q;if(r.error)throw Error(r.error.message);return r.data}
@@ -230,14 +230,14 @@ async function modules(){
         if(!dayEvents.length)el('p','Nenhum evento de agenda neste dia.',events);
         else for(const e of dayEvents){
           const a=el('article',e.titulo+' · '+e.tipo+' · '+e.inicio+' a '+e.fim+' · '+(people.find(p=>p.id===e.colaborador_id)?.nome||'Equipe'),events);
-          if(admin)btn(a,'Excluir',async()=>{if(confirm('Excluir evento?')){await run(db.from('escala_calendario').delete().eq('id',e.id));await loadYearEnd();render();await draw()}});
+          if(admin)btn(a,'Excluir',async()=>{if(await MedwareDialogos.confirmar('Excluir evento?',{confirmar:'Excluir'})){await run(db.from('escala_calendario').delete().eq('id',e.id));await loadYearEnd();render();await draw()}});
         }
       }else{
         el('p','Selecione um dia para ver técnicos e horários da escala ativa.',dayPanel);
         if(!list.length)el('p','Nenhum evento.',events);
         for(const e of list){
           const a=el('article',e.titulo+' · '+e.tipo+' · '+e.inicio+' a '+e.fim+' · '+(people.find(p=>p.id===e.colaborador_id)?.nome||'Equipe'),events);
-          if(admin)btn(a,'Excluir',async()=>{if(confirm('Excluir evento?')){await run(db.from('escala_calendario').delete().eq('id',e.id));await loadYearEnd();render();await draw()}});
+          if(admin)btn(a,'Excluir',async()=>{if(await MedwareDialogos.confirmar('Excluir evento?',{confirmar:'Excluir'})){await run(db.from('escala_calendario').delete().eq('id',e.id));await loadYearEnd();render();await draw()}});
         }
       }
     }catch(e){el('p',e.message,events)}
@@ -262,8 +262,8 @@ async function modules(){
   const notices=section('Central de notificações',{id:'notices',open:false});
   await MedwareNotices.mount(notices,{db,uid,role,people});
   const versions=section('Versões e rascunhos',{id:'versions',open:false});
-  try{const list=await run(db.from('escala_versoes').select('*').order('criado_em',{ascending:false}));for(const v of list){const a=el('article','Escala '+v.escala+' · '+v.estado+' · '+v.titulo,versions);btn(a,'Visualizar',()=>{const old=a.querySelector('pre');if(old)old.remove();else el('pre',(Array.isArray(v.dados)?v.dados:[]).map(r=>r.tecnico+': '+(r.dias||[]).join(' / ')).join('\n'),a)});if(admin&&v.estado==='rascunho'&&[1,2,3].includes(v.escala))btn(a,'Publicar',async()=>{if(confirm('Publicar esta versão?')){await run(db.rpc('escala_publicar_v2',{p_escala:v.escala,p_dados:v.dados,p_titulo:'Publicação de '+v.titulo}));await load()}})}}catch(e){el('p',e.message,versions)}
-  if(admin)btn(versions,'Salvar rascunho da escala ativa',async()=>{if(![1,2,3].includes(tab))throw Error('Selecione uma escala semanal.');const t=prompt('Título');if(t?.trim()){await run(db.from('escala_versoes').insert({escala:tab,titulo:t.trim(),estado:'rascunho',dados:rows.filter(r=>r.escala===tab)}));await modules()}});
+  try{const list=await run(db.from('escala_versoes').select('*').order('criado_em',{ascending:false}));for(const v of list){const a=el('article','Escala '+v.escala+' · '+v.estado+' · '+v.titulo,versions);btn(a,'Visualizar',()=>{const old=a.querySelector('pre');if(old)old.remove();else el('pre',(Array.isArray(v.dados)?v.dados:[]).map(r=>r.tecnico+': '+(r.dias||[]).join(' / ')).join('\n'),a)});if(admin&&v.estado==='rascunho'&&[1,2,3].includes(v.escala))btn(a,'Publicar',async()=>{if(await MedwareDialogos.confirmar('Publicar esta versão?',{confirmar:'Publicar'})){await run(db.rpc('escala_publicar_v2',{p_escala:v.escala,p_dados:v.dados,p_titulo:'Publicação de '+v.titulo}));await load()}})}}catch(e){el('p',e.message,versions)}
+  if(admin)btn(versions,'Salvar rascunho da escala ativa',async()=>{if(![1,2,3].includes(tab))throw Error('Selecione uma escala semanal.');const t=await MedwareDialogos.pedirTexto('Salvar rascunho','Título');if(t?.trim()){await run(db.from('escala_versoes').insert({escala:tab,titulo:t.trim(),estado:'rascunho',dados:rows.filter(r=>r.escala===tab)}));await modules()}});
   openDrawer((location.hash||'#dashboard').slice(1)||'dashboard');
 }
 
