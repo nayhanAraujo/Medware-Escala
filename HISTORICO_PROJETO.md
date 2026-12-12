@@ -82,3 +82,6 @@ Continuação das correções de segurança desta data. A Edge Function `escala-
 
 ## 2.4.2 RC — diálogos do app (não publicada)
 Na homologação de escrita de 12/12/2026, os diálogos nativos `prompt`/`confirm` bloquearam a automação (rascunho, exclusão de evento e envio de comunicado). Por decisão do responsável, foram substituídos por modais do app em `js/dialogos.js`, reutilizando o elemento `dialog` e o CSS existentes, com versão exibida 2.4.2 RC. Candidato aguardando homologação visual, funcional e de segurança; publicação no Tiiny Host somente após aprovação. Com os modais, retestar publicação/restauração de versões e comunicado com ciência.
+
+## 2.4.3 RC — instalação como app
+A 2.4.2 RC foi publicada em produção em 12/12/2026 e homologada com dados [TESTE] (rascunho, publicação, calendário, comunicado com ciência; limpeza conferida no banco). Os comentários do Tiiny foram desativados no painel. A 2.4.3 RC completa a instalação como PWA: ícones PNG 192/512 e maskable gerados do ícone atual, apple-touch-icon, metadados iOS, registro permanente do service worker e botão "Instalar app" (`js/instalar.js`). Push continua fora do escopo de produção.

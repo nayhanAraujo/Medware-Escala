@@ -75,3 +75,7 @@ Recuperação de senha por e-mail, alteração autenticada com confirmação da 
 - Substituídos os diálogos nativos do navegador (`prompt`, `confirm` e `alert`) por modais do próprio app (`js/dialogos.js`, elemento `dialog` no padrão visual existente, botões uniformes e alvos de toque de 48px): título do rascunho, confirmação de publicação de versão, exclusão de evento do calendário, confirmação de envio de comunicado e avisos de erro.
 - Motivação: os diálogos nativos não são acessíveis à automação de homologação e fogem do padrão visual Mobile First.
 - Sintaxe JavaScript verificada e comportamento dos diálogos testado isoladamente (confirmar, cancelar, digitar título, fechar com Esc e aviso). Homologação visual, funcional e de segurança pendente antes de publicar; sem alteração de banco ou dados.
+
+## 2.4.3 RC
+- Instalação como app (PWA): ícones PNG 192/512 e maskable, apple-touch-icon, metadados iOS, service worker registrado sempre e botão "Instalar app" no menu (prompt nativo no Android/Chrome; orientação de "Adicionar à Tela de Início" no iPhone).
+- Rótulo de versão da administração atualizado para 2.4.3 RC.
