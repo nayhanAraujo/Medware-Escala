@@ -91,3 +91,6 @@ A 2.4.3 RC (instalação como app) foi publicada em produção em 12/12/2026. A 
 
 ## 2.5.0 RC — minha semana, PDF e calendário
 Segunda etapa do roadmap. O Resumo passa a mostrar a semana atual do usuário com datas, hoje destacado, eventos do calendário e total de horas. Novos botões geram .ics das próximas 8 semanas (pulando folgas/feriados cadastrados) e PDF da escala ativa ou da minha semana, gerados no navegador sem biblioteca externa (`js/exportar.js`).
+
+## 2.5.1 RC — layout da Administração
+Refatoração visual da Administração pedida pelo responsável, antes da 2.6: indicadores, busca com filtros, cartões com iniciais e selos, ações uniformes e auditoria legível, mantendo os fluxos e a Edge Function existentes.

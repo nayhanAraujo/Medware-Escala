@@ -88,3 +88,7 @@ Recuperação de senha por e-mail, alteração autenticada com confirmação da 
 - "Minha semana" no Resumo: dias da semana atual com datas, destaque para hoje, folgas/feriados do calendário e total de horas previsto.
 - Botão "Adicionar ao meu calendário": gera arquivo .ics com os próximos 8 semanas de expediente (seg–sex), pulando feriados, folgas, férias e ausências cadastrados.
 - Exportação em PDF sem biblioteca externa: "Exportar PDF" da escala ativa (inclui fim de ano) e "Exportar minha semana em PDF".
+
+## 2.5.1 RC
+- Administração refatorada: cabeçalho com ações, indicadores (total, ativos, administradores, inativos), busca com filtros rápidos (todos/ativos/inativos/administradores/técnicos), cartões de usuário com iniciais, selos de perfil/status, e-mail e último acesso, ações agrupadas em grade uniforme e auditoria em lista legível.
+- CSS da página de administração atualizado (estava com cache antigo).
