@@ -6,7 +6,7 @@ const titles=['Escala 1 · 42h','Escala 2 · 42h','Escala 3 · 2027 / 40h','Esca
 const dayNames=['Segunda','Terça','Quarta','Quinta','Sexta'];
 const yearEnd={titulo:'Escala de folgas — Natal e Ano-Novo',natal:{label:'Semana do Natal',inicio:'2026-12-21',fim:'2026-12-25'},anoNovo:{label:'Semana do Ano-Novo',inicio:'2026-12-28',fim:'2027-01-01'}};
 const yearEndTitle='Folga de fim de ano';
-let yearEndEvents=[],yearEndLoaded=false;
+let yearEndEvents=[],yearEndLoaded=false,calendarWindow=[];
 const isYearEnd=e=>e.tipo==='folga'&&e.titulo===yearEndTitle;
 function participants(){const names=new Set(rows.filter(r=>[1,2,3].includes(r.escala)).map(r=>r.tecnico));return people.filter(p=>p.ativo&&names.has(p.nome))}
 function plannedOff(p,period){return yearEndEvents.some(e=>e.colaborador_id===p.id&&isYearEnd(e)&&e.inicio<=period.fim&&e.fim>=period.inicio)}
@@ -109,6 +109,10 @@ async function load(){
   if(result.error){msg(result.error.message);return}
   rows=result.data;
   await loadYearEnd();
+  const winStart=new Date();winStart.setHours(12,0,0,0);winStart.setDate(winStart.getDate()-((winStart.getDay()+6)%7));
+  const winEnd=new Date(winStart);winEnd.setDate(winStart.getDate()+62);
+  const cw=await db.from('escala_calendario').select('*').lte('inicio',winEnd.toISOString().slice(0,10)).gte('fim',winStart.toISOString().slice(0,10));
+  calendarWindow=cw.error?[]:(cw.data||[]);
   $('login').hidden=true;$('app').hidden=false;$('headerBell').hidden=false;
   $('role').textContent=role==='admin'?'Administrador':'Técnico';
   $('save').hidden=$('history').hidden=role!=='admin';
@@ -173,12 +177,40 @@ function renderDashboard(rr,issues){
   const mine=rr.find(r=>r.tecnico===people.find(p=>p.user_id===uid)?.nome);
   personal.hidden=!mine;
   if(mine){
-    el('h2','Minha escala · '+mine.tecnico,personal);
-    const list=el('ul','',personal);
-    mine.dias.forEach((v,i)=>el('li',dayNames[i]+': 08:00 – '+v.replace('*','')+' · almoço '+(v.endsWith('*')?'2h':'1h'),list));
+    el('h2','Minha semana · '+mine.tecnico,personal);
+    const today=new Date();today.setHours(12,0,0,0);
+    const monday=new Date(today);monday.setDate(today.getDate()-((today.getDay()+6)%7));
+    const list=el('ul','',personal);list.className='my-week';
+    let total=0;
+    mine.dias.forEach((v,i)=>{
+      const date=new Date(monday);date.setDate(monday.getDate()+i);
+      const isoDate=date.toISOString().slice(0,10);
+      const dayEvents=calendarWindow.filter(e=>e.inicio<=isoDate&&e.fim>=isoDate);
+      const abs=absenceFor(mine.tecnico,dayEvents);
+      const li=el('li','',list);
+      if(isoDate===today.toISOString().slice(0,10))li.className='today';
+      el('span',dayNames[i]+' '+formatDateBR(isoDate).slice(0,5)+(li.className==='today'?' · hoje':''),li);
+      if(abs){const b=el('span',abs.tipo==='feriado'?'Feriado':abs.tipo==='folga'?'Folga':abs.tipo==='ferias'?'Férias':'Ausência',li);b.className='roster-off'}
+      else{total+=hours[v]||0;const b=el('span','08:00 – '+v.replace('*','')+' · almoço '+(v.endsWith('*')?'2h':'1h'),li);b.className=hourClass(v)}
+    });
+    el('p','Total previsto na semana: '+total+'h (sem contar folgas e feriados).',personal);
+    const actions=el('div','',personal);actions.className='personal-actions';
+    const person=people.find(p=>p.user_id===uid);
+    const bIcs=el('button','Adicionar ao meu calendário',actions);bIcs.type='button';
+    bIcs.onclick=()=>{const n=MedwareExport.ics(mine,person?.id,calendarWindow);msg('Arquivo de calendário gerado com '+n+' dias de expediente das próximas 8 semanas. Abra o arquivo para importar.')};
+    const bPdf=el('button','Exportar minha semana em PDF',actions);bPdf.type='button';
+    bPdf.onclick=()=>{const lines=mine.dias.map((v,i)=>{const date=new Date(monday);date.setDate(monday.getDate()+i);const isoDate=date.toISOString().slice(0,10);const abs=absenceFor(mine.tecnico,calendarWindow.filter(e=>e.inicio<=isoDate&&e.fim>=isoDate));return dayNames[i]+' '+formatDateBR(isoDate)+': '+(abs?(abs.tipo==='feriado'?'Feriado':abs.tipo==='folga'?'Folga':abs.tipo==='ferias'?'Férias':'Ausência'):'08:00 - '+v.replace('*','')+' (almoço '+(v.endsWith('*')?'2h':'1h')+')')});lines.push('','Total previsto na semana: '+total+'h');MedwareExport.pdf('Minha semana · '+mine.tecnico,lines,'minha-semana-medware.pdf')};
   }
 }
 
+$('exportPdf').onclick=()=>{
+  if(tab===4){const lines=[];for(const g of yearEndGroups()){lines.push('## '+g.title);lines.push(g.items.join(', ')||'Nenhum','')}MedwareExport.pdf('Escala fim de ano',lines,'escala-fim-de-ano.pdf');return}
+  const rr=rows.filter(r=>r.escala===tab);
+  const lines=['## Técnico · Seg · Ter · Qua · Qui · Sex · Total'];
+  for(const r of rr)lines.push(r.tecnico+' · '+r.dias.map(v=>'08:00-'+String(v).replace('*','')).join(' · ')+' · '+r.dias.reduce((a,v)=>a+(hours[v]||0),0)+'h');
+  lines.push('','Horário de saída por dia; entrada às 08:00. * = almoço de 2h.');
+  MedwareExport.pdf(titles[tab-1],lines,'escala-'+tab+'-medware.pdf');
+};
 $('theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('medware-theme',document.body.classList.contains('dark')?'dark':'light')};
 document.body.classList.toggle('dark',localStorage.getItem('medware-theme')==='dark');
 db.auth.getSession().then(r=>{if(r.data.session)load();else{$('login').hidden=false;msg('')}}).catch(()=>{$('login').hidden=false;msg('')});

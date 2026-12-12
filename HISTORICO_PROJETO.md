@@ -88,3 +88,6 @@ A 2.4.2 RC foi publicada em produção em 12/12/2026 e homologada com dados [TES
 
 ## 2.4.4 RC — ajustes visuais e qualidade
 A 2.4.3 RC (instalação como app) foi publicada em produção em 12/12/2026. A 2.4.4 RC, primeira etapa do roadmap registrado na Central, corrige os ajustes visuais observados na homologação: login desktop, flash de login ao restaurar sessão, espaçamento em Versões e rascunhos, sobreposição no histórico de comunicados e preservação da pesquisa na lista de usuários. A seção Versões e rascunhos fica restrita a administradores.
+
+## 2.5.0 RC — minha semana, PDF e calendário
+Segunda etapa do roadmap. O Resumo passa a mostrar a semana atual do usuário com datas, hoje destacado, eventos do calendário e total de horas. Novos botões geram .ics das próximas 8 semanas (pulando folgas/feriados cadastrados) e PDF da escala ativa ou da minha semana, gerados no navegador sem biblioteca externa (`js/exportar.js`).
