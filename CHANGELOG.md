@@ -83,3 +83,8 @@ Recuperação de senha por e-mail, alteração autenticada com confirmação da 
 ## 2.4.4 RC
 - Pacote de ajustes visuais: login centralizado com botão de largura total; tela de login não pisca mais ao restaurar a sessão (estado "Carregando…" até confirmar); botões de Versões e rascunhos em linha própria com espaçamento; histórico de comunicados sem sobreposição do botão "Quem leu / pendentes"; pesquisa de usuários preservada ao atualizar a lista após criar/desativar.
 - Seção "Versões e rascunhos" passa a ser exibida apenas para administradores.
+
+## 2.5.0 RC
+- "Minha semana" no Resumo: dias da semana atual com datas, destaque para hoje, folgas/feriados do calendário e total de horas previsto.
+- Botão "Adicionar ao meu calendário": gera arquivo .ics com os próximos 8 semanas de expediente (seg–sex), pulando feriados, folgas, férias e ausências cadastrados.
+- Exportação em PDF sem biblioteca externa: "Exportar PDF" da escala ativa (inclui fim de ano) e "Exportar minha semana em PDF".
