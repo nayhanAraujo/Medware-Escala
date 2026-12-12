@@ -211,6 +211,13 @@ $('exportPdf').onclick=()=>{
   lines.push('','Horário de saída por dia; entrada às 08:00. * = almoço de 2h.');
   MedwareExport.pdf(titles[tab-1],lines,'escala-'+tab+'-medware.pdf');
 };
+const menuSheet=$('menuSheet');
+$('menuOpen').onclick=()=>{$('menuAccount').textContent=(role==='admin'?'Administrador':'Técnico')+(account?' · '+account:'');$('sheetAdmin').hidden=role!=='admin';$('sheetInstall').hidden=$('installApp').hidden;menuSheet.showModal()};
+$('menuClose').onclick=()=>menuSheet.close();
+menuSheet.addEventListener('click',e=>{if(e.target===menuSheet)menuSheet.close()});
+$('sheetTheme').onclick=()=>$('theme').click();
+$('sheetInstall').onclick=()=>{menuSheet.close();$('installApp').click()};
+$('sheetLogout').onclick=()=>$('logout').click();
 $('theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('medware-theme',document.body.classList.contains('dark')?'dark':'light')};
 document.body.classList.toggle('dark',localStorage.getItem('medware-theme')==='dark');
 db.auth.getSession().then(r=>{if(r.data.session)load();else{$('login').hidden=false;msg('')}}).catch(()=>{$('login').hidden=false;msg('')});
