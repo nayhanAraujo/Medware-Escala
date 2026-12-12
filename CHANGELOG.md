@@ -59,3 +59,9 @@ Recuperação de senha por e-mail, alteração autenticada com confirmação da 
 - Deploy excepcional autorizado pelo responsável, com pendências de homologação integral expressamente registradas. Tiiny Host confirmou atualização de `escalamedware.tiiny.site` em produção, sem modo prévia.
 - Artefato: 15 arquivos do commit `3950ad19847c1bc06c3115b84daa032dc5bd93dc`, ZIP de 71.443 bytes, CRCs conferidos, sintaxe JavaScript e referências locais verificadas.
 - Evidências anteriores: 10/10 cenários visuais de componentes, 12/12 testes isolados de calendário, RLS ativo nas 12 tabelas e acesso anônimo direto bloqueado. Homologação integral, navegação autenticada pós-deploy, revisão de funções privilegiadas, proteção de senhas e tratamento do histórico Git permanecem pendentes. Não declarar aprovação integral.
+
+## Correções de segurança — 12/12/2026
+- Verificação somente leitura da produção 2.4.1 RC e do banco: navegação autenticada de administrador aprovada, RLS ativo nas 12 tabelas, sem grants para `anon` e folgas de fim de ano conferidas na tela e no banco.
+- Auth: cadastro público fechado (`disable_signup=true`) e senha mínima elevada para 12 caracteres, confirmados por releitura da configuração. Proteção contra senhas vazadas não pôde ser ativada: o recurso exige plano Pro ou superior.
+- Banco: revogado `EXECUTE` de `anon` em `public.escala_role()` (mantido para `authenticated`, uso normal do app) e de `public`, `anon` e `authenticated` em `public.escala_log()` (função de gatilho do histórico). Advisors de segurança não apontam mais funções executáveis sem login; login de administrador testado em produção depois da revogação.
+- Migração registrada em `supabase/migrations/20261212141000_revoke_anon_function_execute.sql`, já aplicada em produção nesta data. Sem alteração de frontend, dados ou versão exibida; homologação integral continua pendente.
