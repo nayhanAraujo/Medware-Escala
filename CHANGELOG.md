@@ -92,3 +92,4 @@ Recuperação de senha por e-mail, alteração autenticada com confirmação da 
 ## 2.5.1 RC
 - Administração refatorada: cabeçalho com ações, indicadores (total, ativos, administradores, inativos), busca com filtros rápidos (todos/ativos/inativos/administradores/técnicos), cartões de usuário com iniciais, selos de perfil/status, e-mail e último acesso, ações agrupadas em grade uniforme e auditoria em lista legível.
 - CSS da página de administração atualizado (estava com cache antigo).
+- Menu da navegação móvel vira folha inferior (bottom sheet) com conta, instalar app, tema, gerenciar usuários, alterar senha e sair; a barra de ações do topo fica só no desktop.
