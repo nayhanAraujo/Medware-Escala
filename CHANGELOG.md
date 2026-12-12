@@ -93,3 +93,6 @@ Recuperação de senha por e-mail, alteração autenticada com confirmação da 
 - Administração refatorada: cabeçalho com ações, indicadores (total, ativos, administradores, inativos), busca com filtros rápidos (todos/ativos/inativos/administradores/técnicos), cartões de usuário com iniciais, selos de perfil/status, e-mail e último acesso, ações agrupadas em grade uniforme e auditoria em lista legível.
 - CSS da página de administração atualizado (estava com cache antigo).
 - Menu da navegação móvel vira folha inferior (bottom sheet) com conta, instalar app, tema, gerenciar usuários, alterar senha e sair; a barra de ações do topo fica só no desktop.
+
+## 2.6.0 RC
+- Solicitações de folga/férias e troca de horário com aceite do colega e aprovação do administrador, com alerta de cobertura, comunicados automáticos e lançamento aprovado no calendário (migração `20261212162000_solicitacoes_26.sql`).

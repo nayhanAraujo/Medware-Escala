@@ -300,6 +300,7 @@ async function modules(){
 
   const notices=section('Central de notificações',{id:'notices',open:false});
   await MedwareNotices.mount(notices,{db,uid,role,people});
+  const requests=section('Solicitações',{id:'requests'});await MedwareSolicitacoes.mount(requests,{db,uid,role,people,rows,refresh:modules});
   if(admin){const versions=section('Versões e rascunhos',{id:'versions',open:false});
   try{const list=await run(db.from('escala_versoes').select('*').order('criado_em',{ascending:false}));for(const v of list){const a=el('article','',versions);el('p','Escala '+v.escala+' · '+v.estado+' · '+v.titulo,a);const acts=el('div','',a);acts.className='version-actions';btn(acts,'Visualizar',()=>{const old=a.querySelector('pre');if(old)old.remove();else el('pre',(Array.isArray(v.dados)?v.dados:[]).map(r=>r.tecnico+': '+(r.dias||[]).join(' / ')).join('\n'),a)});if(v.estado==='rascunho'&&[1,2,3].includes(v.escala))btn(acts,'Publicar',async()=>{if(await MedwareDialogos.confirmar('Publicar esta versão?',{confirmar:'Publicar'})){await run(db.rpc('escala_publicar_v2',{p_escala:v.escala,p_dados:v.dados,p_titulo:'Publicação de '+v.titulo}));await load()}})}}catch(e){el('p',e.message,versions)}
   btn(versions,'Salvar rascunho da escala ativa',async()=>{if(![1,2,3].includes(tab))throw Error('Selecione uma escala semanal.');const t=await MedwareDialogos.pedirTexto('Salvar rascunho','Título');if(t?.trim()){await run(db.from('escala_versoes').insert({escala:tab,titulo:t.trim(),estado:'rascunho',dados:rows.filter(r=>r.escala===tab)}));await modules()}});}

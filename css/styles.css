@@ -120,3 +120,25 @@ header>div{position:relative}.header-bell{position:absolute;right:0;top:0;min-wi
 .menu-account{margin:0 0 14px;opacity:.75;overflow-wrap:anywhere}
 .menu-actions{display:grid;gap:8px}
 .menu-actions button,.menu-actions a{display:flex;align-items:center;justify-content:center;min-height:52px;margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--fg);text-decoration:none;font:inherit;font-weight:600;text-align:center}
+/* 2.6 Solicitações */
+.sol-form{display:grid;gap:10px;margin-bottom:16px}
+.sol-form label{display:grid;gap:4px;font-weight:600}
+.sol-form select,.sol-form input{min-height:48px}
+.sol-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sol-submit{min-height:52px}
+.sol-hint{margin:0;opacity:.75;font-size:.9em}
+.sol-card{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.sol-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sol-card p{margin:6px 0}
+.sol-motivo{opacity:.8}
+.sol-coverage{font-weight:650}
+.badge-pendente_colega,.badge-pendente_admin{background:#c2812329;color:#a15c00}
+.badge-aprovada{background:#147b7822;color:#0d5c59}
+.badge-recusada{background:#cf3d3d24;color:#b32626}
+.badge-cancelada{background:#8883}
+.dark .badge-pendente_colega,.dark .badge-pendente_admin{color:#ffc368}
+.dark .badge-aprovada{color:#7de2d3}
+.dark .badge-recusada{color:#ff9999}
+.sol-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sol-actions button{min-height:48px;margin:0}
+.sol-actions button:only-child{grid-column:1/-1}
