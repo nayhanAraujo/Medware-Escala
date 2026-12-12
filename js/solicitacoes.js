@@ -42,6 +42,7 @@ window.MedwareSolicitacoes = (() => {
       const troca = tipo.value === 'troca';
       root.querySelector('#solColegaWrap').hidden = !troca;
       root.querySelector('#solFimWrap').hidden = troca;
+      root.querySelector('#solFim').required = !troca;
     };
     tipo.onchange = syncTipo; syncTipo();
 
@@ -53,7 +54,7 @@ window.MedwareSolicitacoes = (() => {
         p_tipo: tipo.value, p_inicio: inicio, p_fim: fim,
         p_colega_id: tipo.value === 'troca' ? root.querySelector('#solColega').value : null,
         p_motivo: root.querySelector('#solMotivo').value || null});
-      if (error) { await MedwareDialogos.avisar('Solicitação', error.message); return; }
+      if (error) { await MedwareDialogos.avisar('Solicitação', (error.message || error.details || 'Erro inesperado. Tente novamente.')); return; }
       await MedwareDialogos.avisar('Solicitação enviada',
         tipo.value === 'troca' ? 'O colega foi avisado e precisa aceitar.' : 'Os administradores foram avisados.');
       refresh();
@@ -111,7 +112,7 @@ window.MedwareSolicitacoes = (() => {
 
     async function call(fn, args) {
       const {error} = await db.rpc(fn, args);
-      if (error) { await MedwareDialogos.avisar('Solicitações', error.message); return; }
+      if (error) { await MedwareDialogos.avisar('Solicitações', (error.message || error.details || 'Erro inesperado. Tente novamente.')); return; }
       refresh();
     }
   }
