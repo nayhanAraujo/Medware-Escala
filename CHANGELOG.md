@@ -79,3 +79,7 @@ Recuperação de senha por e-mail, alteração autenticada com confirmação da 
 ## 2.4.3 RC
 - Instalação como app (PWA): ícones PNG 192/512 e maskable, apple-touch-icon, metadados iOS, service worker registrado sempre e botão "Instalar app" no menu (prompt nativo no Android/Chrome; orientação de "Adicionar à Tela de Início" no iPhone).
 - Rótulo de versão da administração atualizado para 2.4.3 RC.
+
+## 2.4.4 RC
+- Pacote de ajustes visuais: login centralizado com botão de largura total; tela de login não pisca mais ao restaurar a sessão (estado "Carregando…" até confirmar); botões de Versões e rascunhos em linha própria com espaçamento; histórico de comunicados sem sobreposição do botão "Quem leu / pendentes"; pesquisa de usuários preservada ao atualizar a lista após criar/desativar.
+- Seção "Versões e rascunhos" passa a ser exibida apenas para administradores.

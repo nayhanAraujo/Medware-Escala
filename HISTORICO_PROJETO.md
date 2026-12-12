@@ -85,3 +85,6 @@ Na homologação de escrita de 12/12/2026, os diálogos nativos `prompt`/`confir
 
 ## 2.4.3 RC — instalação como app
 A 2.4.2 RC foi publicada em produção em 12/12/2026 e homologada com dados [TESTE] (rascunho, publicação, calendário, comunicado com ciência; limpeza conferida no banco). Os comentários do Tiiny foram desativados no painel. A 2.4.3 RC completa a instalação como PWA: ícones PNG 192/512 e maskable gerados do ícone atual, apple-touch-icon, metadados iOS, registro permanente do service worker e botão "Instalar app" (`js/instalar.js`). Push continua fora do escopo de produção.
+
+## 2.4.4 RC — ajustes visuais e qualidade
+A 2.4.3 RC (instalação como app) foi publicada em produção em 12/12/2026. A 2.4.4 RC, primeira etapa do roadmap registrado na Central, corrige os ajustes visuais observados na homologação: login desktop, flash de login ao restaurar sessão, espaçamento em Versões e rascunhos, sobreposição no histórico de comunicados e preservação da pesquisa na lista de usuários. A seção Versões e rascunhos fica restrita a administradores.
