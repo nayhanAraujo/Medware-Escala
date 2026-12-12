@@ -70,3 +70,8 @@ Recuperação de senha por e-mail, alteração autenticada com confirmação da 
 - Inspeção da `escala-push` (publicada com `verify_jwt=false`): o código exige `Authorization: Bearer` igual ao segredo `PUSH_WORKER_SECRET`, que não estava configurado no projeto (nem as chaves VAPID), de modo que toda chamada recebia 401. Sem agendador no banco, sem inscrições push e sem entregas registradas: função inerte, fora do escopo de produção.
 - Por decisão do responsável, a função foi excluída do projeto Supabase nesta data e conferido que restou apenas a `escala-admin` (ativa, com verificação de JWT). O código permanece versionado em `supabase/functions/escala-push/`; eventual ativação do push exige republicação com segredos fortes, agendamento e revisão de segurança e homologação.
 - Sem alteração de frontend, dados ou versão exibida.
+
+## 2.4.2 RC — diálogos do app (não publicada)
+- Substituídos os diálogos nativos do navegador (`prompt`, `confirm` e `alert`) por modais do próprio app (`js/dialogos.js`, elemento `dialog` no padrão visual existente, botões uniformes e alvos de toque de 48px): título do rascunho, confirmação de publicação de versão, exclusão de evento do calendário, confirmação de envio de comunicado e avisos de erro.
+- Motivação: os diálogos nativos não são acessíveis à automação de homologação e fogem do padrão visual Mobile First.
+- Sintaxe JavaScript verificada e comportamento dos diálogos testado isoladamente (confirmar, cancelar, digitar título, fechar com Esc e aviso). Homologação visual, funcional e de segurança pendente antes de publicar; sem alteração de banco ou dados.

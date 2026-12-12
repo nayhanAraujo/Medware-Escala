@@ -58,3 +58,4 @@ header>div{position:relative}.header-bell{position:absolute;right:0;top:0;min-wi
 
 /* 2.4 auth */
 .auth-main{max-width:480px}.auth-main form{max-width:none}.auth-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 4px;text-decoration:underline;text-underline-offset:3px}.auth-main button{width:100%;background:#147b78;color:white}.auth-main p[role=status]{overflow-wrap:anywhere}.auth-main input{min-width:0}
+.app-dialog p{white-space:pre-wrap}.app-dialog label{display:grid;gap:6px}.app-dialog input{width:100%;box-sizing:border-box}.app-dialog .modal-buttons button{min-height:48px;min-width:0}
