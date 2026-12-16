@@ -99,3 +99,4 @@ Recuperação de senha por e-mail, alteração autenticada com confirmação da 
 
 ## 2.6.1 RC
 - Correções da homologação: calendário aceita tipo `troca` (aprovação da troca falhava) e campo Fim oculto deixa de ser obrigatório no envio da troca; mensagens de erro com texto de reserva.
+- Resumo do dia para bot externo (Teams via Grokbot): RPC `escala_resumo_dia` protegida por chave (hash no banco), retorna texto pronto com saídas, folgas e solicitações pendentes.
