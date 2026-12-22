@@ -99,3 +99,5 @@ Recuperação de senha por e-mail, alteração autenticada com confirmação da 
 
 ## 2.6.1 RC
 - Correções da homologação: calendário aceita tipo `troca` (aprovação da troca falhava) e campo Fim oculto deixa de ser obrigatório no envio da troca; mensagens de erro com texto de reserva.
+- Resumo do dia para bot externo (Teams via Grokbot): RPC `escala_resumo_dia` protegida por chave (hash no banco), retorna texto pronto com saídas, folgas e solicitações pendentes.
+- 2.6.2 RC: horário 09:00–18:00 na Escala 1 (entrada às 09:00, 8h líquidas), exibido em tabela, cards, Minha semana, PDF e calendário (.ics); resumos do bot agrupam esse horário separadamente.
