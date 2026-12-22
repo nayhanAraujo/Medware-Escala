@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);let role='',tab=1,rows=[],busy=false,account='',uid='',people=[],redrawCalendar=()=>{};
 const msg=t=>$('msg').textContent=t;
-const options=[['17:00','18:00'],['16:30','18:00'],['16:00','18:00','18:00*']];
-const hours={'17:00':8,'16:30':7.5,'16:00':7,'18:00':9,'18:00*':8};
+const options=[['17:00','18:00','09:00-18:00'],['16:30','18:00'],['16:00','18:00','18:00*']];
+const hours={'09:00-18:00':8,'17:00':8,'16:30':7.5,'16:00':7,'18:00':9,'18:00*':8};
 const titles=['Escala 1 · 42h','Escala 2 · 42h','Escala 3 · 2027 / 40h','Escala fim de ano'];
 const dayNames=['Segunda','Terça','Quarta','Quinta','Sexta'];
 const yearEnd={titulo:'Escala de folgas — Natal e Ano-Novo',natal:{label:'Semana do Natal',inicio:'2026-12-21',fim:'2026-12-25'},anoNovo:{label:'Semana do Ano-Novo',inicio:'2026-12-28',fim:'2027-01-01'}};
@@ -15,7 +15,10 @@ function el(tag,text,parent){const e=document.createElement(tag);e.textContent=t
 function inRange(date,inicio,fim){return date>=inicio&&date<=fim}
 function weekdayIndex(date){const wd=new Date(date+'T12:00:00').getDay();return wd>=1&&wd<=5?wd-1:null}
 function formatDateBR(date){const [y,m,d]=date.split('-');return d+'/'+m+'/'+y}
-function hourClass(v){return v==='18:00'?'late':v==='18:00*'?'extended':'early'}
+function entrada(v){return String(v).includes('-')?String(v).split('-')[0]:'08:00'}
+function saida(v){return String(v).includes('-')?String(v).split('-')[1]:String(v).replace('*','')}
+function rotulo(v){return entrada(v)+' – '+saida(v)}
+function hourClass(v){return saida(v)==='18:00'?(String(v).endsWith('*')?'extended':'late'):'early'}
 function yearEndPeriod(date){
   if(inRange(date,yearEnd.natal.inicio,yearEnd.natal.fim))return 'natal';
   if(inRange(date,yearEnd.anoNovo.inicio,yearEnd.anoNovo.fim))return 'anoNovo';
@@ -38,7 +41,7 @@ function renderDayRoster(target,date,events){
  const selected=tab===4?1:tab,rr=rows.filter(r=>r.escala===selected);if(!rr.length){el('p','Nenhum técnico nesta escala.',box);return}
  el('p',titles[selected-1]+(period?' · eventos do calendário têm prioridade sobre o horário semanal.':''),box);
  const list=el('ul','',box);
- for(const r of rr){const li=el('li','',list);li.className='day-roster-item';el('span',r.tecnico,li);const abs=absenceFor(r.tecnico,events);if(abs){const badge=el('span',abs.tipo==='feriado'?'Feriado':abs.tipo==='folga'?'Folga':abs.tipo==='ferias'?'Férias':'Ausência',li);badge.className='roster-off'}else{const v=r.dias[idx];const badge=el('span',typeof v==='string'?'08:00 – '+v.replace('*','')+(v.endsWith('*')?' · almoço 2h':''):'Horário não informado',li);badge.className=hourClass(v)}}
+ for(const r of rr){const li=el('li','',list);li.className='day-roster-item';el('span',r.tecnico,li);const abs=absenceFor(r.tecnico,events);if(abs){const badge=el('span',abs.tipo==='feriado'?'Feriado':abs.tipo==='folga'?'Folga':abs.tipo==='ferias'?'Férias':'Ausência',li);badge.className='roster-off'}else{const v=r.dias[idx];const badge=el('span',typeof v==='string'?rotulo(v)+(v.endsWith('*')?' · almoço 2h':''):'Horário não informado',li);badge.className=hourClass(v)}}
 }
 function render(){
   $('heading').textContent=titles[tab-1];
@@ -66,14 +69,14 @@ function render(){
     r.dias.forEach((v,i)=>{
       let td=el('td','',tr);
       if(role==='admin'){
-        let sel=el('select','',td);options[tab-1].forEach(o=>{let op=el('option',o,sel);op.value=o});sel.value=v;sel.onchange=()=>{r.dias[i]=sel.value;render()}
+        let sel=el('select','',td);options[tab-1].forEach(o=>{let op=el('option',o.includes('-')?rotulo(o):o,sel);op.value=o});sel.value=v;sel.onchange=()=>{r.dias[i]=sel.value;render()}
       }else{
-        let span=el('span',v,td);span.className=hourClass(v);
+        let span=el('span',String(v).includes('-')?rotulo(v):v,td);span.className=hourClass(v);
       }
     });
     el('td',r.dias.reduce((a,v)=>a+hours[v],0)+'h',tr);
   });
-  for(let [label,fn] of [['Saem antes',v=>!v.startsWith('18')],['Até 18h',v=>v.startsWith('18')],...(tab===3?[['Almoço 2h',v=>v==='18:00*']]:[])]){
+  for(let [label,fn] of [['Saem antes',v=>saida(v)!=='18:00'],['Até 18h',v=>saida(v)==='18:00'],...(tab===3?[['Almoço 2h',v=>v==='18:00*']]:[])]){
     let tr=el('tr','',table);el('th',label,tr);for(let i=0;i<5;i++)el('td',String(rr.filter(r=>fn(r.dias[i])).length),tr);el('td','—',tr);
   }
   let issues=[];
@@ -83,7 +86,7 @@ function render(){
   }
   if(tab>1){
     for(let i=0;i<5;i++){
-      if(rr.filter(r=>r.dias[i].startsWith('18')).length<4)issues.push('Cobertura insuficiente no dia '+(i+1));
+      if(rr.filter(r=>saida(r.dias[i])==='18:00').length<4)issues.push('Cobertura insuficiente no dia '+(i+1));
       if(tab===3&&rr.filter(r=>r.dias[i]==='18:00*').length>2)issues.push('Almoço estendido: dia '+(i+1));
     }
   }
@@ -170,7 +173,7 @@ function openDrawer(id){
 function renderDashboard(rr,issues){
   const root=$('dashboardContent');root.replaceChildren();
   const cards=el('div','',root);cards.className='cards';
-  for(const [label,value] of [['Colaboradores',rr.length],['Jornada prevista',tab===3?'40h':'42h'],['Conflitos',issues.length],['Cobertura mínima até 18h',Math.min(...[0,1,2,3,4].map(i=>rr.filter(r=>r.dias[i]?.startsWith('18')).length))]]){
+  for(const [label,value] of [['Colaboradores',rr.length],['Jornada prevista',tab===3?'40h':'42h'],['Conflitos',issues.length],['Cobertura mínima até 18h',Math.min(...[0,1,2,3,4].map(i=>rr.filter(r=>saida(r.dias[i]||'')==='18:00').length))]]){
     const c=el('div','',cards);c.className='card';el('strong',value,c);el('span',label,c);
   }
   const personal=$('personal');personal.replaceChildren();
@@ -191,7 +194,7 @@ function renderDashboard(rr,issues){
       if(isoDate===today.toISOString().slice(0,10))li.className='today';
       el('span',dayNames[i]+' '+formatDateBR(isoDate).slice(0,5)+(li.className==='today'?' · hoje':''),li);
       if(abs){const b=el('span',abs.tipo==='feriado'?'Feriado':abs.tipo==='folga'?'Folga':abs.tipo==='ferias'?'Férias':'Ausência',li);b.className='roster-off'}
-      else{total+=hours[v]||0;const b=el('span','08:00 – '+v.replace('*','')+' · almoço '+(v.endsWith('*')?'2h':'1h'),li);b.className=hourClass(v)}
+      else{total+=hours[v]||0;const b=el('span',rotulo(v)+' · almoço '+(v.endsWith('*')?'2h':'1h'),li);b.className=hourClass(v)}
     });
     el('p','Total previsto na semana: '+total+'h (sem contar folgas e feriados).',personal);
     const actions=el('div','',personal);actions.className='personal-actions';
@@ -199,7 +202,7 @@ function renderDashboard(rr,issues){
     const bIcs=el('button','Adicionar ao meu calendário',actions);bIcs.type='button';
     bIcs.onclick=()=>{const n=MedwareExport.ics(mine,person?.id,calendarWindow);msg('Arquivo de calendário gerado com '+n+' dias de expediente das próximas 8 semanas. Abra o arquivo para importar.')};
     const bPdf=el('button','Exportar minha semana em PDF',actions);bPdf.type='button';
-    bPdf.onclick=()=>{const lines=mine.dias.map((v,i)=>{const date=new Date(monday);date.setDate(monday.getDate()+i);const isoDate=date.toISOString().slice(0,10);const abs=absenceFor(mine.tecnico,calendarWindow.filter(e=>e.inicio<=isoDate&&e.fim>=isoDate));return dayNames[i]+' '+formatDateBR(isoDate)+': '+(abs?(abs.tipo==='feriado'?'Feriado':abs.tipo==='folga'?'Folga':abs.tipo==='ferias'?'Férias':'Ausência'):'08:00 - '+v.replace('*','')+' (almoço '+(v.endsWith('*')?'2h':'1h')+')')});lines.push('','Total previsto na semana: '+total+'h');MedwareExport.pdf('Minha semana · '+mine.tecnico,lines,'minha-semana-medware.pdf')};
+    bPdf.onclick=()=>{const lines=mine.dias.map((v,i)=>{const date=new Date(monday);date.setDate(monday.getDate()+i);const isoDate=date.toISOString().slice(0,10);const abs=absenceFor(mine.tecnico,calendarWindow.filter(e=>e.inicio<=isoDate&&e.fim>=isoDate));return dayNames[i]+' '+formatDateBR(isoDate)+': '+(abs?(abs.tipo==='feriado'?'Feriado':abs.tipo==='folga'?'Folga':abs.tipo==='ferias'?'Férias':'Ausência'):rotulo(v)+' (almoço '+(v.endsWith('*')?'2h':'1h')+')')});lines.push('','Total previsto na semana: '+total+'h');MedwareExport.pdf('Minha semana · '+mine.tecnico,lines,'minha-semana-medware.pdf')};
   }
 }
 
@@ -207,8 +210,8 @@ $('exportPdf').onclick=()=>{
   if(tab===4){const lines=[];for(const g of yearEndGroups()){lines.push('## '+g.title);lines.push(g.items.join(', ')||'Nenhum','')}MedwareExport.pdf('Escala fim de ano',lines,'escala-fim-de-ano.pdf');return}
   const rr=rows.filter(r=>r.escala===tab);
   const lines=['## Técnico · Seg · Ter · Qua · Qui · Sex · Total'];
-  for(const r of rr)lines.push(r.tecnico+' · '+r.dias.map(v=>'08:00-'+String(v).replace('*','')).join(' · ')+' · '+r.dias.reduce((a,v)=>a+(hours[v]||0),0)+'h');
-  lines.push('','Horário de saída por dia; entrada às 08:00. * = almoço de 2h.');
+  for(const r of rr)lines.push(r.tecnico+' · '+r.dias.map(v=>rotulo(v)).join(' · ')+' · '+r.dias.reduce((a,v)=>a+(hours[v]||0),0)+'h');
+  lines.push('','Horários por dia (entrada–saída). * = almoço de 2h.');
   MedwareExport.pdf(titles[tab-1],lines,'escala-'+tab+'-medware.pdf');
 };
 const menuSheet=$('menuSheet');
@@ -337,10 +340,10 @@ function renderScheduleCards(rr){
       el('span',dayNames[i],d);
       if(role==='admin'){
         const s=el('select','',d);s.setAttribute('aria-label',r.tecnico+' dia '+(i+1));s.disabled=busy;
-        for(const o of options[tab-1]){const op=el('option',o,s);op.value=o}
+        for(const o of options[tab-1]){const op=el('option',o.includes('-')?rotulo(o):o,s);op.value=o}
         s.value=v;s.onchange=()=>{r.dias[i]=s.value;render()};
       }else{
-        const s=el('span',v,d);s.className=hourClass(v);
+        const s=el('span',String(v).includes('-')?rotulo(v):v,d);s.className=hourClass(v);
       }
     });
   }

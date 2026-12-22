@@ -85,12 +85,14 @@ window.MedwareExport = (() => {
           ((e.tipo === 'feriado' && !e.colaborador_id) ||
             (e.colaborador_id === personId && ['folga', 'ferias', 'ausencia', 'feriado'].includes(e.tipo))));
         if (off) continue;
-        const end = String(mine.dias[i] || '17:00').replace('*', '');
+        const raw = String(mine.dias[i] || '17:00');
+        const start = raw.includes('-') ? raw.split('-')[0] : '08:00';
+        const end = (raw.includes('-') ? raw.split('-')[1] : raw).replace('*', '');
         const lunch = String(mine.dias[i] || '').endsWith('*') ? '2h' : '1h';
         lines.push('BEGIN:VEVENT',
           'UID:medware-' + day + '-' + mine.tecnico.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '@escalamedware',
           'DTSTAMP:' + stamp(new Date(), pad(new Date().getHours()) + ':' + pad(new Date().getMinutes())),
-          'DTSTART:' + stamp(date, '08:00'),
+          'DTSTART:' + stamp(date, start),
           'DTEND:' + stamp(date, end),
           'SUMMARY:Expediente Medware',
           'DESCRIPTION:Escala de ' + mine.tecnico + ' · almoço de ' + lunch +

@@ -63,7 +63,7 @@ window.MedwareSolicitacoes = (() => {
     const coverage = s => {
       const wd = (new Date(s.inicio + 'T12:00').getDay() + 6) % 7;
       if (wd > 4) return '';
-      const base = rows.filter(r => r.escala === 1 && r.dias?.[wd]?.saida === '18:00');
+      const base = rows.filter(r => r.escala === 1 && String(r.dias?.[wd] || '').endsWith('18:00'));
       const after = s.tipo === 'troca' ? base.length
         : base.filter(r => r.tecnico !== nameOf(s.colaborador_id)).length;
       return `<p class="sol-coverage">Cobertura até 18h nesse dia: ${after} pessoa(s)</p>`;
